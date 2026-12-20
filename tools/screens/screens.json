@@ -1,0 +1,375 @@
+{
+  "$comment": "Screenshots for the docs. target says which app and how its demo mode signs in; each shot lists the person (as), the page, clicks, and the crop. Run: node tools/screens/capture.mjs",
+  "target": {
+    "kind": "preview",
+    "base": "http://127.0.0.1:4173/",
+    "tenant": "bina-bangsa",
+    "panel": "#page-scroll",
+    "settle": 1400,
+    "hideText": [
+      "Data contoh"
+    ]
+  },
+  "output": "public/screens",
+  "shots": [
+    {
+      "id": "sign-in",
+      "as": "sri",
+      "route": "auth/masuk",
+      "crop": {
+        "full": true
+      }
+    },
+    {
+      "id": "app-shell",
+      "as": "sri",
+      "route": "home",
+      "crop": {
+        "full": true
+      }
+    },
+    {
+      "id": "tasks",
+      "as": "sri",
+      "route": "tasks"
+    },
+    {
+      "id": "dash-treasurer",
+      "as": "sri",
+      "route": "home"
+    },
+    {
+      "id": "dash-teller",
+      "as": "andi",
+      "route": "teller"
+    },
+    {
+      "id": "dash-homeroom",
+      "as": "ratna",
+      "route": "class-home"
+    },
+    {
+      "id": "dash-principal",
+      "as": "maryam",
+      "route": "principal"
+    },
+    {
+      "id": "dash-operator",
+      "as": "fadilah",
+      "route": "operator-home"
+    },
+    {
+      "id": "dash-foundation",
+      "as": "budi",
+      "route": "foundation-home"
+    },
+    {
+      "id": "foundation-units",
+      "as": "budi",
+      "route": "foundation"
+    },
+    {
+      "id": "guardian-home",
+      "as": "rina",
+      "route": "guardian-home"
+    },
+    {
+      "id": "guardian-passbook",
+      "as": "rina",
+      "route": "guardian-passbook"
+    },
+    {
+      "id": "guardian-charges",
+      "as": "rina",
+      "route": "guardian-charges"
+    },
+    {
+      "id": "guardian-card",
+      "as": "rina",
+      "route": "guardian-rules"
+    },
+    {
+      "id": "student-card",
+      "as": "aisyah",
+      "route": "student-card"
+    },
+    {
+      "id": "accounts",
+      "as": "sri",
+      "route": "accounts"
+    },
+    {
+      "id": "account-sheet",
+      "as": "sri",
+      "route": "accounts",
+      "steps": [
+        {
+          "clickText": "Khalisa Suryana",
+          "wait": 900
+        }
+      ],
+      "crop": {
+        "selector": "[role=dialog]",
+        "last": true,
+        "pad": 0
+      }
+    },
+    {
+      "id": "cards",
+      "as": "fadilah",
+      "route": "operator-cards"
+    },
+    {
+      "id": "class-today",
+      "as": "ratna",
+      "route": "class-today"
+    },
+    {
+      "id": "class-students",
+      "as": "ratna",
+      "route": "class-students"
+    },
+    {
+      "id": "class-history",
+      "as": "ratna",
+      "route": "class-history"
+    },
+    {
+      "id": "teller-desk",
+      "as": "andi",
+      "route": "teller"
+    },
+    {
+      "id": "teller-history",
+      "as": "andi",
+      "route": "teller-history"
+    },
+    {
+      "id": "teller-cash",
+      "as": "andi",
+      "route": "teller-cash"
+    },
+    {
+      "id": "handovers",
+      "as": "sri",
+      "route": "handovers"
+    },
+    {
+      "id": "handover-count",
+      "as": "sri",
+      "route": "handovers",
+      "steps": [
+        {
+          "clickText": "Kelas 4B",
+          "wait": 900
+        }
+      ],
+      "crop": {
+        "selector": "[role=dialog]",
+        "last": true,
+        "pad": 0
+      }
+    },
+    {
+      "id": "handover-dispute",
+      "as": "sri",
+      "route": "handovers",
+      "steps": [
+        {
+          "clickText": "Kelas 5B",
+          "wait": 900
+        }
+      ],
+      "crop": {
+        "selector": "[role=dialog]",
+        "last": true,
+        "pad": 0
+      }
+    },
+    {
+      "id": "cash-closing",
+      "as": "sri",
+      "route": "cash-closing"
+    },
+    {
+      "id": "withdrawals",
+      "as": "sri",
+      "route": "withdrawals"
+    },
+    {
+      "id": "withdrawal-sheet",
+      "as": "sri",
+      "route": "withdrawals",
+      "steps": [
+        {
+          "clickText": "Aisyah Putri",
+          "wait": 900
+        }
+      ],
+      "crop": {
+        "selector": "[role=dialog]",
+        "last": true,
+        "pad": 0
+      }
+    },
+    {
+      "id": "pin-review",
+      "as": "sri",
+      "route": "withdrawals",
+      "steps": [
+        {
+          "clickText": "Aisyah Putri",
+          "wait": 900
+        },
+        {
+          "clickText": "PIN wali di meja",
+          "wait": 900
+        }
+      ],
+      "crop": {
+        "selector": "[role=dialog]",
+        "last": true,
+        "pad": 0
+      }
+    },
+    {
+      "id": "pin-entry",
+      "as": "sri",
+      "route": "withdrawals",
+      "steps": [
+        {
+          "clickText": "Aisyah Putri",
+          "wait": 900
+        },
+        {
+          "clickText": "PIN wali di meja",
+          "wait": 900
+        },
+        {
+          "clickText": "Serahkan ke wali",
+          "wait": 900
+        },
+        {
+          "type": "135",
+          "wait": 500
+        }
+      ],
+      "crop": {
+        "selector": "[role=dialog]",
+        "last": true,
+        "pad": 0
+      }
+    },
+    {
+      "id": "deductions",
+      "as": "sri",
+      "route": "deductions"
+    },
+    {
+      "id": "deduction-request",
+      "as": "sri",
+      "route": "deductions",
+      "steps": [
+        {
+          "clickText": "Minta potongan",
+          "wait": 900
+        }
+      ],
+      "crop": {
+        "selector": "[role=dialog]",
+        "last": true,
+        "pad": 0
+      }
+    },
+    {
+      "id": "purposes",
+      "as": "sri",
+      "route": "purposes"
+    },
+    {
+      "id": "purpose-payments",
+      "as": "sri",
+      "route": "purpose-payments"
+    },
+    {
+      "id": "ledger",
+      "as": "sri",
+      "route": "ledger"
+    },
+    {
+      "id": "reports",
+      "as": "sri",
+      "route": "reports"
+    },
+    {
+      "id": "reconciliation",
+      "as": "sri",
+      "route": "reconciliation"
+    },
+    {
+      "id": "weekly-report",
+      "as": "maryam",
+      "route": "weekly-report"
+    },
+    {
+      "id": "approvals",
+      "as": "maryam",
+      "route": "approvals"
+    },
+    {
+      "id": "import",
+      "as": "fadilah",
+      "route": "import"
+    },
+    {
+      "id": "students",
+      "as": "fadilah",
+      "route": "students"
+    },
+    {
+      "id": "classes",
+      "as": "fadilah",
+      "route": "classes"
+    },
+    {
+      "id": "periods",
+      "as": "fadilah",
+      "route": "periods"
+    },
+    {
+      "id": "staff",
+      "as": "fadilah",
+      "route": "staff-records"
+    },
+    {
+      "id": "transfers",
+      "as": "fadilah",
+      "route": "operator-transfers"
+    },
+    {
+      "id": "users",
+      "as": "fadilah",
+      "route": "users"
+    },
+    {
+      "id": "policies",
+      "as": "fadilah",
+      "route": "policies"
+    },
+    {
+      "id": "numbering",
+      "as": "fadilah",
+      "route": "numbering"
+    },
+    {
+      "id": "audit",
+      "as": "maryam",
+      "route": "audit"
+    },
+    {
+      "id": "modules",
+      "as": "maryam",
+      "route": "modules"
+    }
+  ]
+}

@@ -10,7 +10,8 @@
     "build": "blume build",
     "preview": "blume preview",
     "check": "blume doctor && blume check",
-    "validate": "blume validate"
+    "validate": "blume validate",
+    "screens": "node tools/screens/capture.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.6",
@@ -20,6 +21,8 @@
   },
   "devDependencies": {
     "@types/react": "19.3.0",
+    "playwright": "1.66.1",
+    "sharp": "0.35.5",
     "wrangler": "4.158.0"
   }
 }

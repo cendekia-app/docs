@@ -3,11 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 
 /**
- * A screenshot of the app. `src` is a file in public/screens (without the folder); `alt` says what the picture
- * shows for a reader who cannot see it; the caption is optional.
+ * A screenshot of the app, taken by tools/screens/capture.mjs. `id` is the shot's id in tools/screens/screens.json:
+ * the light picture is public/screens/<id>.webp and the dark one <id>-dark.webp, shown by the reader's theme. `alt`
+ * says what the picture shows for a reader who cannot see it; the caption is optional.
  */
 interface Props {
-  src: string;
+  id: string;
   alt: string;
   caption?: string;
   narrow?: boolean;
@@ -46,12 +47,16 @@ function getWebpSize(filePath: string): { width: number; height: number } | null
   return null;
 }
 
-const { src, alt, caption, narrow = false, priority = false } = Astro.props;
+const { id, alt, caption, narrow = false, priority = false } = Astro.props;
+const src = `${id}.webp`;
+const dark = `${id}-dark.webp`;
 const dims = getWebpSize(path.resolve("public/screens", src));
+const darkDims = getWebpSize(path.resolve("public/screens", dark));
 ---
 
 <figure class:list={["cd-shot", { narrow }]}>
   <img
+    class="cd-shot-light"
     src={`/screens/${src}`}
     alt={alt}
     width={dims?.width}
@@ -60,5 +65,18 @@ const dims = getWebpSize(path.resolve("public/screens", src));
     decoding="async"
     fetchpriority={priority ? "high" : undefined}
   />
+  {
+    darkDims && (
+      <img
+        class="cd-shot-dark"
+        src={`/screens/${dark}`}
+        alt={alt}
+        width={darkDims.width}
+        height={darkDims.height}
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
