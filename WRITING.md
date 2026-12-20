@@ -29,12 +29,14 @@ linking to the how-to page. They hold no steps of their own.
 
 ## Order
 
-- The sidebar follows the reader's path: Pengantar, Mulai, Alur lengkap, Panduan per peran, Tabungan siswa, Data induk,
-  Administrasi sekolah, Bantuan dan referensi. Loose pages always list above groups, so every page but the
-  Pengantar sits in a folder.
+The sidebar is role first and set in `blume.config.ts` (`navigation.sidebar`): after Mulai, each role has a group whose
+root is its role guide and whose items are every guide that role follows, in the order of its day. A guide used by
+several roles is one page listed under each. Alur lengkap, Semua topik (every page once, by feature) and Bantuan
+follow. A new page is added to its topic group and to the group of every role that uses it.
+
 - Inside Tabungan siswa, groups follow the money: rekening dan kartu, setoran, serah terima dan tutup kas, penarikan
   dan potongan, laporan dan rekonsiliasi.
-- Every folder lists its pages in `meta.ts`. A new page is added there, in the order a reader meets it.
+- Folders still list their pages in `meta.ts`, which sets the previous and next links and section listings.
 
 ## A how-to page
 
