@@ -4,8 +4,9 @@ The design reference for the Cendekia docs, built with [Blume](https://useblume.
 `theme.css`, `blume.config.ts` and the components in `components/`. If the code and this file disagree, the code wins:
 fix this file.
 
-The docs follow the Cendekia design system as the app (`DESIGN.md` in `frzxw/cendekia-web-preview`) and the landing
-site (`src/styles/base.css` in `cendekia-app/website`) apply it, tuned for long reading.
+Colours come from the Cendekia app, the source for every Cendekia surface: `packages/ui/src/styles/globals.css` in
+`cendekia-app/platform`, light (`:root`) and dark (`.dark`). The landing site follows the same values. The docs use
+them as they are, tuned only for long reading.
 
 ---
 
@@ -26,17 +27,19 @@ Defined at the top of `theme.css` with `light-dark()`, and mapped onto Blume's `
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--page` | `#ffffff` | `#0f1115` | Page background |
-| `--tile` | `#f5f6f9` | `#161920` | Tiles, panels, code, search field |
-| `--tile2` | `#eef0f5` | `#1c2028` | Hover fills, icon tiles, active sidebar link |
-| `--line` | `#e7e9ef` | `#262a33` | Borders and dividers |
-| `--line2` | `#dadde5` | `#323743` | Hover edges |
-| `--fg` | `#121722` | `#e4e7ed` | Headings and body |
-| `--mfg` | `#5b6272` | `#9ca3b1` | Lead paragraph, secondary copy |
-| `--faint` | `#646b7a` | `#858d9c` | Labels, breadcrumbs, captions |
-| `--pri` | `#2453e6` | `#6a8dff` | Links, focus, active states, the primary button |
+| `--page` | `#ffffff` | `#141417` | Page background (app `--background`) |
+| `--tile` | `#f1f1f4` | `#1f1f23` | Tiles, panels, code, search field (app `--muted`) |
+| `--tile2` | `#ededef` | `#232327` | Hover fills, icon tiles, active sidebar link (app `--chart-bar`) |
+| `--line` | `#e8e8ec` | `#26262b` | Borders and dividers (app `--border`) |
+| `--line2` | `#d9d9df` | `#34343a` | Hover edges (app `--border-strong`) |
+| `--fg` | `#18181b` | `#f4f4f5` | Headings and body (app `--foreground`) |
+| `--mfg` | `#5f5f68` | `#a1a1aa` | Lead paragraph, secondary copy (app `--muted-foreground`) |
+| `--faint` | `#68686f` | `#90909a` | Labels, breadcrumbs, captions (app `--faint-foreground`) |
+| `--pri` | `#2453e6` | `#3a68f2` | Focus, active states, the primary button (app `--primary`) |
+| `--pri-text` | `#2453e6` | `#7b9cff` | Links and icons in blue, readable on dark (app `--ring` in dark) |
 
-Status colours (`--ok #13a35b`, `--bad #e5484d`) always come with words.
+Status colours (`--ok` #13a35b / #2fbf71, `--bad` #e5484d / #f2555a, as the app `--success` and `--danger`) always
+come with words.
 
 ---
 

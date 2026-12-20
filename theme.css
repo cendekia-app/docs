@@ -1,25 +1,27 @@
 /*
- * Cendekia theme for Blume. Follows the Cendekia marketing site (cendekia-app/website, src/styles/base.css): a white
- * base, grey tiles, one brand blue, Plus Jakarta Sans, soft rings in place of borders, and a matching dark mode.
+ * Cendekia theme for Blume. Colours follow the Cendekia app (cendekia-app/platform, packages/ui/src/styles/globals.css),
+ * light and dark: a white base, grey tiles, one brand blue, Plus Jakarta Sans and soft rings in place of borders.
  * DESIGN.md describes every value.
  */
 :root {
   color-scheme: light dark;
-  --page: light-dark(#ffffff, #0f1115);
-  --tile: light-dark(#f5f6f9, #161920);
-  --tile2: light-dark(#eef0f5, #1c2028);
-  --card: light-dark(#ffffff, #181b22);
-  --fg: light-dark(#121722, #e4e7ed);
-  --mfg: light-dark(#5b6272, #9ca3b1);
-  --faint: light-dark(#646b7a, #858d9c);
-  --line: light-dark(#e7e9ef, #262a33);
-  --line2: light-dark(#dadde5, #323743);
-  --pri: light-dark(#2453e6, #6a8dff);
-  --pri2: #2453e6;
-  --pri-soft: light-dark(#edf2ff, #17213d);
-  --pri-ink: light-dark(#1d44bf, #b3c6ff);
-  --ok: #13a35b;
-  --bad: #e5484d;
+  --page: light-dark(#ffffff, #141417);
+  --tile: light-dark(#f1f1f4, #1f1f23);
+  --tile2: light-dark(#ededef, #232327);
+  --card: light-dark(#ffffff, #1a1a1e);
+  --fg: light-dark(#18181b, #f4f4f5);
+  --mfg: light-dark(#5f5f68, #a1a1aa);
+  --faint: light-dark(#68686f, #90909a);
+  --line: light-dark(#e8e8ec, #26262b);
+  --line2: light-dark(#d9d9df, #34343a);
+  --pri: light-dark(#2453e6, #3a68f2);
+  --pri2: var(--pri);
+  --pri-soft: light-dark(#eef2fe, #18223f);
+  /* Text and icons in the primary colour, readable on both themes (the app's ring colour in dark). */
+  --pri-text: light-dark(#2453e6, #7b9cff);
+  --pri-ink: light-dark(#1d44bf, #a9beff);
+  --ok: light-dark(#13a35b, #2fbf71);
+  --bad: light-dark(#e5484d, #f2555a);
   --ring: light-dark(rgb(16 24 40 / 0.07), rgb(255 255 255 / 0.07));
   --sh1: 0 0 0 1px var(--ring), 0 1px 2px rgb(16 24 40 / 0.04);
   --sh2: 0 0 0 1px var(--ring), 0 12px 32px -12px rgb(16 24 40 / 0.14), 0 2px 6px -2px rgb(16 24 40 / 0.05);
@@ -49,7 +51,7 @@
   --blume-muted: var(--tile);
   --blume-muted-foreground: var(--mfg);
   --blume-border: var(--line);
-  --blume-accent: var(--pri);
+  --blume-accent: var(--pri-text);
   --blume-accent-foreground: #ffffff;
   --blume-code-background: var(--tile);
 }
@@ -121,7 +123,7 @@
   height: 32px;
   margin-bottom: 10px;
   border-radius: var(--r-row);
-  color: var(--pri);
+  color: var(--pri-text);
   background: var(--tile2);
 }
 .cd-tile-t {
@@ -504,7 +506,7 @@ footer:has(.cd-foot) {
 [data-blume-header] [data-blume-search-open]:hover {
   background: var(--surface-2);
 }
-/* The header CTA: the one blue button, matching the landing's primary button. */
+/* The header CTA: the one blue button, matching the app's primary button. */
 [data-blume-header] a[data-blume-cta],
 [data-blume-header] a[href^="https://login.cendekia.app"] {
   padding: 7px 16px;

@@ -33,8 +33,8 @@ export default defineConfig({
   theme: {
     mode: "light",
     toggle: true,
-    accent: { light: "#2453e6", dark: "#6a8dff" },
-    background: { light: "#ffffff", dark: "#0f1115" },
+    accent: { light: "#2453e6", dark: "#3a68f2" },
+    background: { light: "#ffffff", dark: "#141417" },
     radius: "lg",
     // The landing's own Plus Jakarta Sans file (latin subset, variable 200 to 800), so both sites use the same font.
     fonts: {
