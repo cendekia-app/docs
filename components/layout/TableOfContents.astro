@@ -1,0 +1,42 @@
+---
+import type { Heading } from "../../node_modules/blume/src/core/types.ts";
+import data from "blume:data";
+import BlumeToc from "../../node_modules/blume/src/components/layout/TableOfContents.astro";
+import PageFeedback from "../../node_modules/blume/src/components/layout/PageFeedback.astro";
+// The rail renders the rating itself, so it passes the Indonesian labels the built-in slot would have passed.
+import { id as uiId } from "../../node_modules/blume/src/core/ui-packs/id.ts";
+
+interface Props {
+  headings: Heading[];
+  title: string;
+  variant: "mobile" | "desktop";
+}
+
+const { headings, title, variant } = Astro.props;
+const isGlossaryIndex =
+  headings.length >= 10 && headings.every((h) => h.depth === 2 && h.text.length <= 2);
+---
+
+{
+  variant === "desktop" && isGlossaryIndex ? (
+    <>
+      <p class="mb-3 font-semibold text-foreground text-sm">{title}</p>
+      <blume-toc class="block">
+        <ul class="cd-toc-az m-0 list-none p-0">
+          {headings.map((heading) => (
+            <li data-depth={heading.depth}>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ul>
+      </blume-toc>
+    </>
+  ) : (
+    <BlumeToc headings={headings} title={title} variant={variant}>
+      <slot />
+    </BlumeToc>
+  )
+}
+{variant === "desktop" && data.config.feedback && (
+  <PageFeedback comments={data.config.feedbackComments} strings={uiId.feedback} />
+)}

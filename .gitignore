@@ -1,0 +1,9 @@
+node_modules
+.blume
+dist
+.DS_Store
+.env*
+.vercel/
+.vercel
+.wrangler/
+.blume-verify/

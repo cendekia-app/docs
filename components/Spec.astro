@@ -1,0 +1,18 @@
+---
+/** A two-column list of a term and its value. */
+interface Props {
+  rows: [string, string][];
+}
+const { rows } = Astro.props;
+---
+
+<dl class="cd-spec">
+  {
+    rows.map(([term, value]) => (
+      <div>
+        <dt>{term}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))
+  }
+</dl>

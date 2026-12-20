@@ -1,0 +1,18 @@
+---
+/** The frame of a product-style figure: a header row, the body and a caption. */
+interface Props {
+  title: string;
+  caption?: string;
+  class?: string;
+}
+const { title, caption, class: className } = Astro.props;
+---
+
+<figure class:list={["cd-panel", className]}>
+  <div class="cd-panel-head">
+    <span>{title}</span>
+    {Astro.slots.has("meta") && <span class="cd-panel-meta"><slot name="meta" /></span>}
+  </div>
+  <div class="cd-panel-body"><slot /></div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

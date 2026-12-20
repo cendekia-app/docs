@@ -1,0 +1,13 @@
+---
+/** A glossary entry with its own anchor. */
+interface Props {
+  id: string;
+  name: string;
+}
+const { id, name } = Astro.props;
+---
+
+<div class="cd-term" id={id}>
+  <a href={`#${id}`} class="cd-term-name">{name}</a>
+  <div class="cd-term-def"><slot /></div>
+</div>

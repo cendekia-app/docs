@@ -1,0 +1,28 @@
+---
+/** A link card with an icon, a title and a line of text. Replaces Blume's built-in Tile. */
+import { ICONS, type IconName } from "./icons.ts";
+
+interface Props {
+  href: string;
+  title: string;
+  icon?: IconName;
+}
+const { href, title, icon } = Astro.props;
+---
+
+<a class="cd-tile" href={href}>
+  {
+    icon && (
+      <span class="cd-tile-i">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[icon]} />
+      </span>
+    )
+  }
+  <span class="cd-tile-t">
+    {title}
+    <svg class="cd-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </span>
+  {Astro.slots.has("default") && <span class="cd-tile-d"><slot /></span>}
+</a>
