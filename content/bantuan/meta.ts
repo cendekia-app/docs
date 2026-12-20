@@ -1,4 +1,4 @@
 export default {
-  title: "Bantuan",
-  pages: ["glosarium", "tanya-jawab"],
+  title: "Bantuan dan referensi",
+  pages: ["tanya-jawab", "pesan", "glosarium"],
 };

@@ -1,30 +1,42 @@
 ---
-title: Peran dan menu
-description: Daftar peran di Cendekia dan halaman yang dilihat setiap peran.
+title: Peran dan hak akses
+description: Peran di Cendekia, apa yang boleh dilakukan setiap peran, dan aturan pemisahan tugas.
 icon: users
 ---
 
-Menu di Cendekia mengikuti peran. Setiap staf melihat **Dasbor** dan **Tugas** di atas, lalu modul sesuai perannya.
-Kepala sekolah juga melihat **Persetujuan**.
+Akses di Cendekia diatur lewat peran. Peran diberikan per sekolah, jadi satu orang bisa menjadi bendahara di MI dan
+tidak punya akses di MTs. Menu dan tombol yang tidak boleh dipakai sebuah peran tidak ditampilkan sama sekali.
 
-| Peran | Yang dikerjakan di Cendekia |
+| Peran | Yang dikerjakan |
 | --- | --- |
-| Bendahara | Serah terima, penarikan, potongan, rekening murid, keperluan, pembayaran, tutup buku, laporan, rekonsiliasi |
-| Teller | Setoran dan penarikan di meja tabungan, transaksi sendiri, serahkan kas |
-| Wali kelas | Setoran kelas hari ini, riwayat, saldo murid, rekap kelas |
-| Kepala sekolah | Laporan bulanan dan mingguan, rekonsiliasi, persetujuan, log aktivitas, modul |
-| Operator | Murid, rombel, pegawai, tahun ajaran, impor data, keperluan, kartu murid, pengguna, aturan, penomoran |
-| Yayasan | Lembaga, profil, rekening bank, pengguna, log aktivitas |
-| Wali murid | Riwayat tabungan anak, potongan, kartu anak |
-| Murid | Riwayat tabungan dan kartu sendiri |
+| Operator | Data induk, impor, pengguna dan peran, aturan sekolah, keperluan, kartu, PIN wali |
+| Bendahara | Serah terima, tutup kas, penarikan, potongan, pembayaran keperluan, pencairan, rekening, laporan |
+| Teller | Setoran dan penarikan di meja tabungan dari kasnya sendiri, serahkan kas |
+| Wali kelas | Setoran kelas, saldo dan laporan murid di kelasnya sendiri |
+| Kepala sekolah | Persetujuan, koreksi setoran, laporan, log aktivitas, akses dukungan, pengguna dan peran |
+| Pengurus yayasan | Melihat semua sekolah di yayasannya, hanya lihat |
+| Wali murid | Melihat tabungan anaknya dan menyetujui di meja dengan PIN wali |
 
-## Mencatat dan menyetujui dipisah
+## Batas data per peran
 
-Beberapa pekerjaan dibagi ke dua orang supaya tidak ada yang mencatat sekaligus menyetujui sendiri:
+- **Wali kelas** hanya melihat murid di rombel yang dipegangnya pada hari itu. Murid kelas lain tidak muncul, bukan
+  ditolak.
+- **Teller dan wali kelas** hanya melihat kas yang mereka pegang sendiri dan serah terimanya.
+- **Bendahara** baru melihat jumlah kas seorang staf setelah uang itu dihitung.
+- **Pengurus yayasan** selalu hanya lihat, di setiap sekolah yayasannya.
 
-- **Keperluan dan aturan sekolah:** operator mengusulkan, kepala sekolah memutuskan.
-- **Pembayaran keperluan ke penerima:** bendahara mencatat, kepala sekolah menyetujui.
-- **Penarikan dan potongan:** petugas mencatat, wali mengetik PIN di meja. Yang mencatat tidak bisa menjalankan
-  persetujuan.
+## Pemisahan tugas
 
-Keputusan menolak selalu disertai alasan.
+Orang yang membuat sebuah catatan tidak pernah menjadi orang yang menyetujuinya. Kalau itu terjadi, Cendekia menulis
+"Persetujuan harus oleh orang lain" dan menyebut peran yang bisa menyetujui.
+
+| Yang membuat | Yang menyetujui |
+| --- | --- |
+| Pemegang kas yang menyerahkan uang | Bendahara lain yang menghitung |
+| Pencatat penarikan atau potongan | Wali murid dengan PIN, di meja petugas lain |
+| Peminta koreksi setoran | Kepala sekolah, bukan peminta |
+| Operator yang mengusulkan keperluan atau aturan | Kepala sekolah |
+| Bendahara yang mencatat pembayaran keperluan | Kepala sekolah |
+| Bendahara yang membuat jadwal pencairan | Kepala sekolah lain |
+
+Lihat juga [Panduan per peran](/peran) untuk pekerjaan harian setiap peran.

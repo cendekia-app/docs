@@ -1,0 +1,55 @@
+---
+title: Mengubah aturan sekolah
+sidebar:
+  label: Aturan sekolah
+description: Pengaturan per sekolah seperti jalur setoran, batas penarikan, pecahan uang, dan jam tutup kas, dengan persetujuan kepala sekolah.
+icon: sliders-horizontal
+---
+
+Setiap sekolah punya caranya sendiri. Cendekia menampung perbedaan itu sebagai aturan bernama per sekolah, bukan
+dengan mengubah aplikasi. Operator mengusulkan perubahan, dan aturan yang menyangkut uang baru berlaku setelah disetujui
+kepala sekolah.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Operator mengusulkan, kepala sekolah menyetujui aturan yang menyangkut uang"],
+    ["Kapan", "Saat sekolah mulai, dan saat cara kerja sekolah berubah"],
+    ["Hasilnya", "Aturan baru berlaku mulai tanggal yang dipilih"],
+  ]}
+/>
+
+<Shot id="policies" alt="Halaman Aturan dengan aturan tabungan, nilai bawaan, dan usulan yang menunggu kepala sekolah." />
+
+## Aturan tabungan
+
+| Aturan | Bawaan | Perlu persetujuan |
+| --- | --- | --- |
+| Jalur setoran | Setoran kelas saja. Bisa ditambah meja teller | Ya |
+| Batas satu baris setoran | Rp100.000.000 | Ya |
+| Struk | Cetak | Tidak |
+| Batas serah terima | 13.00 | Tidak |
+| Jam tutup kas | 15.00 | Tidak |
+| Batas satu potongan | Tanpa batas | Ya |
+| Batas satu penarikan | Tanpa batas | Ya |
+| Penarikan diizinkan | Ya | Ya |
+| Pecahan uang | Kertas 100.000 sampai 1.000, koin 1.000 sampai 100 | Ya |
+| Hari sekolah | Senin sampai Sabtu | Ya |
+| Masa berlaku potongan | 14 hari | Ya |
+| Rekening dianggap tidak aktif | 180 hari | Tidak |
+| Tanggal pencairan | Belum ada | Ya |
+
+## Mengubah aturan
+
+<Steps>
+  <Step title="Usulkan">
+    Pilih aturan, isi nilai baru dengan kontrol yang sesuai (pilihan, nominal rupiah dengan "Tanpa batas", jam, atau
+    tanggal), tanggal berlaku, dan alasannya.
+  </Step>
+  <Step title="Putuskan">
+    Kepala sekolah melihat nilai lama dan baru, tanggal berlaku, pengusul, dan alasannya, lalu **Setujui** atau
+    **Tolak**.
+  </Step>
+</Steps>
+
+Nilai yang belum pernah diubah ditandai "Bawaan". Setiap perubahan tercatat di [log aktivitas](/administrasi/log-aktivitas).

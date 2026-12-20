@@ -1,0 +1,59 @@
+---
+title: Mengelola rekening murid
+sidebar:
+  label: Rekening murid
+description: Status rekening tabungan murid, cara membuka, membekukan, dan menutupnya, serta buku tabungan.
+icon: book-user
+---
+
+Setiap murid punya satu rekening tabungan per sekolah. Rekening dibuka otomatis saat murid terdaftar di rombel.
+Bendahara juga bisa membukanya untuk murid yang terdaftar tetapi belum punya rekening.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Bendahara"],
+    ["Kapan", "Rekening dibuka otomatis saat murid masuk rombel. Bendahara membekukan atau menutupnya bila perlu"],
+    ["Hasilnya", "Satu rekening tabungan per murid per sekolah"],
+  ]}
+/>
+
+<Shot id="accounts" alt="Daftar rekening murid dengan tab Aktif, Menipis, Beku, dan Tutup, beserta kelas, setoran terakhir, saldo, dan status." />
+
+## Status rekening
+
+| Status | Setoran | Potongan, penarikan, pencairan |
+| --- | --- | --- |
+| Aktif | Bisa | Bisa |
+| Dibekukan | Bisa | Tidak bisa |
+| Ditutup | Tidak bisa | Tidak bisa |
+
+| Perubahan | Siapa | Syarat |
+| --- | --- | --- |
+| Membekukan | Bendahara atau kepala sekolah | Dengan alasan |
+| Mengaktifkan kembali | Kepala sekolah | Rekening sedang dibekukan |
+| Menutup | Bendahara | Saldo nol dan tidak ada setoran yang masih menunggu |
+
+Menutup rekening juga memblokir kartunya.
+
+## Rincian rekening
+
+<Shot id="account-sheet" alt="Rincian rekening satu murid: saldo, wali, dan riwayat transaksi." narrow />
+
+Halaman rekening menampilkan saldo, jumlah yang masih menunggu dihitung beserta setorannya, dan mutasi terbaru di atas:
+tanggal, jenis, jalur, petugas, jumlah, saldo setelahnya, dan nomor kuitansi.
+
+## Buku tabungan
+
+Unduh buku tabungan PDF untuk rentang paling lama 366 hari. Isinya kop sekolah, nama murid, saldo awal, setiap mutasi,
+dan saldo akhir.
+
+## Kasus
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Membuka rekening untuk murid yang belum terdaftar | Ditolak. Daftarkan murid di data induk lebih dulu |
+| Membuka rekening kedua | Ditolak. Satu murid satu rekening per sekolah |
+| Menutup rekening yang masih bersaldo | Ditolak. Cairkan saldonya lebih dulu lewat [pencairan](/tabungan/uang-keluar/pencairan) |
+| Menutup rekening dengan setoran menunggu | Ditolak sampai setoran itu dihitung |
+| Rekening tanpa mutasi 180 hari | Masuk daftar rekening tidak aktif di [laporan](/tabungan/pengawasan/laporan) |

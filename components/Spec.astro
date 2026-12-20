@@ -1,12 +1,16 @@
 ---
-/** A two-column list of a term and its value. */
+/**
+ * A two-column list of a term and its value. `brief` draws it as the "at a glance" card that opens a task page:
+ * who does it, when, what must exist first, and what it leaves behind.
+ */
 interface Props {
   rows: [string, string][];
+  brief?: boolean;
 }
-const { rows } = Astro.props;
+const { rows, brief = false } = Astro.props;
 ---
 
-<dl class="cd-spec">
+<dl class:list={["cd-spec", { "cd-spec-brief": brief }]}>
   {
     rows.map(([term, value]) => (
       <div>

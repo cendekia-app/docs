@@ -1,0 +1,67 @@
+---
+title: Menyerahkan dan menghitung uang setoran
+sidebar:
+  label: Serah terima
+description: Wali kelas dan teller menyerahkan uang ke bendahara, yang menghitungnya secara buta sebelum masuk saldo murid.
+icon: hand-coins
+---
+
+Serah terima memindahkan uang dari kas wali kelas atau teller ke brankas sekolah. Saat serah terima selesai, setoran
+yang menunggu masuk ke saldo murid.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Wali kelas atau teller menyerahkan, bendahara menghitung"],
+    ["Kapan", "Setiap hari sekolah, sebelum batas serah terima sekolah (bawaan 13.00)"],
+    ["Hasilnya", "Uang masuk brankas dan setoran masuk saldo murid, atau serah terima ditandai berselisih"],
+  ]}
+/>
+
+<Shot id="handover-count" alt="Lembar serah terima Kelas 4B: bendahara mengisi hasil hitung uang fisik tanpa melihat angka catatan." narrow />
+
+<Steps>
+  <Step title="Buat serah terima">
+    Pemegang kas membuat serah terima untuk kasnya sendiri, atau bendahara membuatnya untuk staf mana pun. Semua setoran
+    yang menunggu ikut di dalamnya.
+  </Step>
+  <Step title="Hitung uangnya tanpa melihat catatan">
+    Bendahara mengisi satu kolom, "Jumlah uang yang dihitung". Selama serah terima terbuka, jumlah catatan, total
+    setoran, dan daftar murid tidak ditampilkan kepada siapa pun.
+  </Step>
+  <Step title="Lihat hasilnya: cocok atau berselisih">
+    Kalau hitungan sama dengan catatan, uang masuk brankas, setoran masuk saldo murid, dan serah terima selesai. Kalau
+    berbeda, serah terima menjadi berselisih.
+  </Step>
+</Steps>
+
+## Saat berselisih
+
+Layar menulis "Selisih Rp…" dengan keterangan kurang atau lebih, beserta hitungan sejauh ini. Ada tiga jalan:
+
+| Tombol | Siapa | Kapan |
+| --- | --- | --- |
+| **Hitung ulang** | Bendahara | Di tanggal serah terima |
+| **Koreksi setoran** | Pemegang kas | Di tanggal serah terima, untuk setorannya sendiri di serah terima itu |
+| **Selesaikan dengan selisih** | Bendahara | Kapan saja, wajib dengan catatan |
+
+Setelah tanggalnya lewat, hanya **Selesaikan dengan selisih** yang tersisa.
+
+<Shot id="handover-dispute" alt="Serah terima Kelas 5B yang berselisih: hasil hitung Rp745.000 dan peringatan selisih Rp10.000." narrow />
+
+## Kekurangan dan kelebihan
+
+- **Kurang:** kekurangan dicatat sebagai tanggungan pemegang kas sampai dilunasi. Saldo murid tetap bertambah penuh
+  sesuai setorannya. Kekurangan tidak pernah diambil dari tabungan murid.
+- **Lebih:** kelebihan dicatat di akun penampung, tidak dibagi ke saldo murid.
+- **Pelunasan:** bendahara mencatat pelunasan kekurangan. Jumlahnya tidak boleh melebihi sisa kekurangan.
+
+## Kasus
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Kas pemegang nol | Serah terima ditolak karena tidak ada yang diserahkan |
+| Masih ada serah terima terbuka untuk kas itu | Serah terima baru ditolak |
+| Bendahara menghitung kasnya sendiri | Ditolak. Bendahara lain yang menghitung |
+| Pemegang kas membatalkan serah terima terbuka | Setorannya tetap menunggu untuk serah terima berikutnya |
+| Serah terima belum selesai saat tutup kas | [Tutup kas](/tabungan/kas/tutup-kas) ditolak sampai selesai |

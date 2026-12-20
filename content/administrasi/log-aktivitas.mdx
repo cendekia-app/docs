@@ -1,0 +1,39 @@
+---
+title: Membaca log aktivitas
+sidebar:
+  label: Log aktivitas
+description: Catatan setiap perubahan dan setiap kali data sensitif dibuka, yang tidak bisa diubah siapa pun.
+icon: scroll-text
+---
+
+Setiap perubahan di Cendekia meninggalkan catatan yang tidak bisa diubah atau dihapus siapa pun, termasuk tim
+Cendekia. Setiap kali data sensitif murid dibuka juga tercatat.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Kepala sekolah dan pengurus yayasan"],
+    ["Kapan", "Saat memeriksa siapa melakukan apa, atau siapa membuka data sensitif"],
+    ["Hasilnya", "Daftar kejadian yang bisa disaring dan diekspor"],
+  ]}
+/>
+
+<Shot id="audit" alt="Halaman Log aktivitas: daftar kejadian per hari dengan pelaku, tindakan, dan nominal, beserta filter." />
+
+## Membaca log
+
+Kepala sekolah dan pengurus yayasan bisa membaca log. Saring per rentang tanggal, staf, tindakan, atau data. Setiap baris
+ditulis seperti kalimat: siapa melakukan apa, kapan, dan pada data apa. Kepala sekolah juga bisa mengekspornya.
+
+Yang tercatat antara lain:
+
+- Setiap setoran, beserta apakah nominalnya sama dengan saran.
+- Setiap PIN yang salah, tanpa angka PIN-nya.
+- Setiap penolakan karena peran atau aturan pemisahan tugas.
+- Setiap perubahan peran, akses, dan aturan, dengan nilai lama dan baru.
+- Setiap kali NIK, tanggal lahir, alamat, atau kontak dibuka, dan setiap laporan berisi nama yang diunduh.
+
+## Keutuhan log
+
+Cendekia memeriksa log setiap malam. Statusnya tampil seperti "Catatan audit utuh. Terakhir diperiksa 12 Jan 2027
+01.03 WIB." Bacaan yang dilakukan tim Cendekia lewat akses dukungan ditandai "Akses dukungan Cendekia".

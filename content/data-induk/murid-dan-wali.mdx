@@ -1,0 +1,71 @@
+---
+title: Mengelola murid, wali, dan pegawai
+sidebar:
+  label: Murid, wali, dan pegawai
+description: Menambah murid dan wali, menangani data ganda, memindahkan, meluluskan, dan memasang PIN wali.
+icon: contact
+---
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Operator"],
+    ["Kapan", "Saat ada murid baru, murid pindah, wali baru, atau pegawai baru"],
+    ["Hasilnya", "Satu data murid, wali, dan pegawai yang dipakai semua modul"],
+  ]}
+/>
+
+<Shot id="students" alt="Daftar murid dengan NISN, tingkat, rombel, wali, kelengkapan data, dan status akun wali." />
+
+## Murid
+
+Murid baru wajib punya nama lengkap, jenis kelamin, dan tanggal lahir. NISN 10 angka, NIK 16 angka, dan NIS boleh
+diisi menyusul. Bila sekolah menyalakan penomoran otomatis, NIS dibuat sendiri.
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| NISN atau NIS sudah dipakai murid lain | Ditolak |
+| Nama dan tanggal lahir sama dengan murid lain | Formulir menampilkan calon gandanya, dan baru tersimpan setelah Anda memastikan |
+| Data diubah orang lain saat Anda mengedit | "Data ini baru saja diubah orang lain. Muat ulang untuk melihat perubahan" |
+| NISN atau NIK belum pasti | Disimpan sebagai menunggu diperiksa operator |
+
+## Murid pindah, lulus, atau keluar
+
+<Shot id="transfers" alt="Daftar murid pindah dengan sekolah tujuan, tanggal, langkah berikutnya, dan status." />
+
+| Kejadian | Siapa | Akibatnya |
+| --- | --- | --- |
+| Pindah ke sekolah lain dalam yayasan | Operator mengirim, operator sekolah tujuan menerima | Penawaran batal sendiri bila tidak diterima dalam 30 hari |
+| Pindah dari sekolah di luar yayasan | Operator | Nama sekolah asal dicatat |
+| Lulus atau keluar | Operator, dengan tanggal dan alasan untuk keluar | Murid tidak aktif, tabungannya dicairkan lewat [pencairan](/tabungan/uang-keluar/pencairan) |
+| Diaktifkan kembali | Kepala sekolah | Status sebelumnya dibatalkan dan pencairan yang belum dibayar ikut batal |
+
+Murid yang tidak aktif tampil "Data siswa ini hanya bisa dilihat" beserta status dan tanggalnya.
+
+## Wali
+
+- Wali dikenali dari NIK. Kalau NIK sudah terdaftar di yayasan, hubungkan wali yang ada, jangan buat yang baru.
+- Hubungan wali: ayah, ibu, wali, atau lainnya. Satu murid punya satu wali utama.
+- Hubungan yang berakhir tetap tersimpan sebagai riwayat.
+
+## PIN wali
+
+<Steps>
+  <Step title="Operator membuka layar PIN">
+    Layar berupa papan angka penuh yang menyamarkan angka, dimulai dengan perintah menyerahkan perangkat kepada wali.
+  </Step>
+  <Step title="Wali mengetik PIN dua kali">
+    Wali mengetik 6 angka yang sama dua kali. Operator tidak melihat angkanya.
+  </Step>
+</Steps>
+
+PIN hanya bisa dipasang dan diatur ulang langsung di sekolah. Saat mengatur ulang, operator atau kepala sekolah
+mencatat cara mengenali wali, misalnya dengan KTP atau KK. Cendekia tidak pernah menyimpan PIN dalam bentuk yang bisa
+dibaca. Setelah 5 kali salah, PIN terkunci dan teller melihat "PIN terkunci sampai …".
+
+## Pegawai
+
+<Shot id="staff" alt="Daftar pegawai dengan jabatan, unit tempat bertugas, dan status akun." />
+
+Pegawai dicatat sekali di yayasan, lalu diberi jabatan di unit tempatnya bertugas. Akun masuk dibuat dari data pegawai
+lewat [undangan](/administrasi/pengguna). Saat tugas pegawai berakhir, aksesnya ke unit itu dicabut otomatis.

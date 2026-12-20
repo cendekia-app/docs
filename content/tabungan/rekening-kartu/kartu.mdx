@@ -1,0 +1,41 @@
+---
+title: Menerbitkan dan memblokir kartu murid
+sidebar:
+  label: Kartu murid
+description: Kartu tabungan dengan kode QR untuk meja tabungan, cara mencetak, memblokir, dan menggantinya.
+icon: qr-code
+---
+
+Kartu murid berisi kode QR, nama, kelas, dan nama sekolah. Teller memindai kartu ini di meja tabungan. Kode QR hanya
+berisi kode acak, bukan NISN, NIS, atau nama.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Bendahara atau operator"],
+    ["Kapan", "Setelah rekening dibuka, dan saat kartu hilang atau rusak"],
+    ["Hasilnya", "Kartu berkode QR yang dipindai teller di meja tabungan"],
+  ]}
+/>
+
+<Shot id="cards" alt="Daftar kartu murid dengan nomor kartu, status seperti Hilang, Belum dicetak, atau Kartu diblokir, dan tombol Cetak." />
+
+## Mencetak
+
+<Shot id="student-card" alt="Kartu tabungan murid di aplikasinya, dengan rincian kartu, tombol Laporkan hilang, dan pemakaian kartu." narrow />
+
+Bendahara atau operator mencetak kartu satu rombel sekaligus dalam satu PDF. Setiap murid aktif dengan kartu aktif
+mendapat satu kartu.
+
+## Kartu hilang atau rusak
+
+Terbitkan kartu baru. Kartu lama otomatis diblokir saat kartu baru terbit, sehingga satu murid hanya punya satu kartu
+aktif. Memblokir kartu meminta alasan dan konfirmasi.
+
+## Kasus
+
+| Situasi | Yang tampil |
+| --- | --- |
+| Kartu yang diblokir dipindai | "Kartu diblokir. Saldo tetap aman." Teller mencari murid dengan nama |
+| Rekening ditutup | Kartunya ikut diblokir |
+| Murid pindah kelas | Kartu tetap berlaku. Cetak ulang bila kelas di kartu perlu diperbarui |

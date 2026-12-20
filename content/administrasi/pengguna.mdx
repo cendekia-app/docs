@@ -1,0 +1,54 @@
+---
+title: Mengundang staf dan mengatur peran
+sidebar:
+  label: Pengguna dan peran
+description: Mengundang staf, memberi dan mengubah peran, mencabut akses, dan menonaktifkan akun.
+icon: user-cog
+---
+
+Operator dan kepala sekolah mengatur siapa bisa masuk ke sekolah dan dengan peran apa.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Operator dan kepala sekolah"],
+    ["Kapan", "Saat staf baru mulai bekerja, berganti tugas, atau berhenti"],
+    ["Perlu ada", "Pegawai sudah tercatat di data induk"],
+    ["Hasilnya", "Staf menerima undangan dan masuk dengan perannya"],
+  ]}
+/>
+
+<Shot id="users" alt="Halaman Pengguna: daftar pengguna dengan peran dan status, serta tabel hak akses per peran." />
+
+## Daftar pengguna
+
+Setiap baris menunjukkan nama, peran sebagai label, "Hanya lihat" untuk akses baca saja, dan status masuknya: "Belum
+diundang", "Undangan terkirim", atau aktif. Baris milik Anda sendiri tidak punya tombol.
+
+## Mengundang staf
+
+1. Pilih pegawai dari data induk, isi emailnya, dan pilih satu atau beberapa peran.
+2. Undangan terkirim ke email itu dan berlaku 7 hari.
+3. Kirim ulang bila perlu. Tautan lama berhenti bekerja.
+
+Pilihan peran hanya menampilkan peran yang boleh Anda berikan, masing-masing dengan satu kalimat penjelasan.
+
+| Pemberi | Peran yang bisa diberikan |
+| --- | --- |
+| Operator | Operator, bendahara, teller, wali kelas |
+| Kepala sekolah | Semua peran itu, ditambah kepala sekolah |
+
+Pengurus yayasan diundang oleh tim Cendekia, bukan oleh sekolah.
+
+## Mengubah dan mencabut
+
+**Ubah peran** dan **Cabut akses** berlaku seketika untuk perubahan data dan paling lama 60 detik untuk tampilan.
+Akses yang dicabut tidak dihapus dan tetap terbaca di log aktivitas.
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Mengubah peran sendiri | Ditolak |
+| Mencabut operator terakhir | Ditolak. Setiap sekolah selalu punya satu operator aktif |
+| Pegawai berhenti bekerja | Aksesnya dicabut otomatis pada tanggal penugasannya berakhir |
+| Menonaktifkan akun | Konfirmasi menyebut nama dan akibatnya. Akun bisa diaktifkan lagi |
+| Staf ganti email | Atur ulang akses masuk ke email baru. Staf menerima undangan baru |

@@ -1,4 +1,5 @@
 export default {
   title: "Tabungan siswa",
-  pages: ["index", "setoran", "serah-terima", "penarikan", "potongan", "tutup-kas", "laporan"],
+  directory: "card",
+  pages: ["index", "rekening-kartu", "setoran", "kas", "uang-keluar", "pengawasan"],
 };

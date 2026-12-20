@@ -1,0 +1,44 @@
+---
+title: Mengatur tahun ajaran dan rombel
+sidebar:
+  label: Tahun ajaran dan rombel
+description: Menyiapkan tahun ajaran, semester, tingkat, rombel, dan wali kelas.
+icon: calendar-range
+---
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Operator"],
+    ["Kapan", "Sebelum tahun ajaran dimulai, dan saat tahun ajaran berganti"],
+    ["Hasilnya", "Tahun ajaran aktif dengan rombel dan wali kelasnya"],
+  ]}
+/>
+
+<Shot id="periods" alt="Daftar tahun ajaran dan semester dengan tanggal, status, kalender libur, dan rencana tutup tahun ajaran." />
+
+## Tahun ajaran
+
+Tahun ajaran ditulis "YYYY/YYYY" dengan dua tahun berurutan dan dua semester. Tahun ajaran baru dibuat sebagai rencana,
+lalu diaktifkan. Sekolah hanya punya satu tahun ajaran aktif, dan tanggalnya tidak boleh bertumpuk dengan tahun lain.
+
+## Rombel
+
+<Shot id="classes" alt="Daftar rombel dengan tingkat, wali kelas, dan ruang." />
+
+Rombel dibuat untuk satu tahun ajaran, dengan tingkat, nama, dan wali kelas. Nama rombel tidak boleh sama dalam satu
+tahun ajaran. Rombel tanpa wali kelas tampil "Wali kelas belum ditetapkan".
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Wali kelas diganti | Penugasan baru berlaku mulai tanggalnya. Akses wali kelas lama berhenti di tanggal itu |
+| Wali kelas berhenti bekerja | Rombel yang dipegangnya otomatis tanpa wali kelas mulai hari berikutnya |
+| Murid pindah rombel | Penempatan baru dicatat mulai tanggalnya, dalam tahun ajaran yang sama |
+| Murid salah masuk rombel | Penempatan dibatalkan sebagai salah input |
+| Rombel diarsipkan | Murid yang masih ditempatkan di sana harus dipindahkan lebih dulu |
+
+## Naik kelas
+
+Di akhir tahun ajaran, operator menyiapkan tahun berikutnya dari data yang ada: kenaikan, tinggal kelas, kelulusan,
+dan rombel baru. Kepala sekolah memeriksanya sebelum tahun baru dibuka. Murid lulus yang masih punya saldo tabungan
+ditampilkan sebagai peringatan, supaya tabungannya dicairkan lebih dulu.

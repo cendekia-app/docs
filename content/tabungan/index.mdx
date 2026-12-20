@@ -1,34 +1,44 @@
 ---
-title: Tabungan siswa
-description: Cara Cendekia mencatat tabungan murid, dari setoran kelas sampai tutup kas dan laporan.
+title: Cara kerja tabungan siswa
+sidebar:
+  label: Cara kerja
+description: Cara Cendekia mencatat tabungan murid, dari setoran sampai tutup kas, potongan, penarikan, dan pencairan.
 icon: wallet
 ---
 
-Modul Tabungan Siswa mencatat setiap rupiah tabungan murid sampai kas ditutup. Uangnya tetap dipegang sekolah, dan
-Cendekia mencatat siapa memegang berapa di setiap langkah.
+Modul Tabungan Siswa mencatat setiap rupiah tabungan murid. Uangnya tetap dipegang sekolah. Cendekia mencatat siapa
+memegang berapa di setiap langkah, dan tidak pernah menyimpan atau memindahkan uang.
 
-## Empat alur
+<Shot id="handovers" alt="Papan serah terima: kelas yang uangnya masih di wali kelas, perlu dihitung, ada selisih, dan sudah masuk saldo." />
 
-| Alur | Langkah | Panduan |
-| --- | --- | --- |
-| Harian (bendahara) | Setoran kelas, serah terima, tutup kas, laporan | [Serah terima](/tabungan/serah-terima), [Tutup kas](/tabungan/tutup-kas) |
-| Meja tabungan (teller) | Setoran, transaksi saya, serahkan kas | [Setoran](/tabungan/setoran) |
-| Penarikan | Dicatat, PIN wali, dibayar | [Penarikan](/tabungan/penarikan) |
-| Potongan | Diminta, PIN wali, terkumpul, dibayar ke penerima | [Potongan](/tabungan/potongan) |
+## Alur
+
+| Alur | Langkah |
+| --- | --- |
+| Harian | [Setoran kelas](/tabungan/setoran/kelas) atau [di meja](/tabungan/setoran/meja), [serah terima](/tabungan/kas/serah-terima), [tutup kas](/tabungan/kas/tutup-kas), [laporan](/tabungan/pengawasan/laporan) |
+| Penarikan | Dicatat, PIN wali, dibayar ([panduan](/tabungan/uang-keluar/penarikan)) |
+| Potongan | Diminta, PIN wali, terkumpul, dibayar ke penerima ([panduan](/tabungan/uang-keluar/potongan)) |
+| Catatan | Rekening murid, mutasi, laporan, [rekonsiliasi](/tabungan/pengawasan/rekonsiliasi) |
+| Pencairan | Jadwal, disetujui, dibayar dengan PIN wali ([panduan](/tabungan/uang-keluar/pencairan)) |
 
 Halaman yang menjadi bagian alur menampilkan jejak langkah di bawah judulnya. Langkah milik peran lain tetap terlihat,
 tetapi tidak bisa diklik.
 
 ## Aturan dasar
 
-- Saldo murid baru bertambah setelah bendahara menghitung dan mengonfirmasi setoran. Sebelum itu, murid dan wali
-  melihat setorannya sebagai menunggu.
-- Penarikan dan potongan baru mengubah saldo setelah wali mengetik PIN wali 6 digit di meja.
-- Tidak ada potongan otomatis, dan tidak ada persetujuan wali lewat aplikasi.
-- Hari yang sudah ditutup terkunci. Koreksi dicatat sebagai entri pembalik.
+- **Saldo bertambah setelah dihitung.** Setoran berstatus menunggu sampai bendahara menghitung uangnya di serah
+  terima. Murid dan wali melihat jumlah yang menunggu itu.
+- **Uang keluar perlu PIN wali.** Penarikan dan potongan baru mengubah saldo setelah wali mengetik PIN wali di meja.
+- **Tidak ada saldo minus.** Saldo murid, kas staf, brankas, dan rekening bank tidak pernah di bawah nol.
+- **Catatan tidak dihapus.** Kesalahan diperbaiki dengan koreksi yang disetujui, dan hari yang sudah ditutup terkunci.
+- **Tanpa bunga, biaya, atau pinjaman.** Saldo hanya berubah karena setoran, koreksi, potongan, penarikan, dan
+  pencairan.
+- **Rupiah bulat.** Satu baris setoran paling banyak Rp100.000.000, dan satu setoran kelas paling banyak 60 baris.
 
-<Tiles cols={3}>
-  <Tile title="Setoran" href="/tabungan/setoran" icon="plus">Dari kelas dan dari meja tabungan.</Tile>
-  <Tile title="Penarikan" href="/tabungan/penarikan" icon="key">Dicatat, lalu PIN wali.</Tile>
-  <Tile title="Tutup kas" href="/tabungan/tutup-kas" icon="shield">Cocokkan uang, kunci hari.</Tile>
-</Tiles>
+## Kapan modul tidak bisa dipakai
+
+| Keadaan | Yang terjadi |
+| --- | --- |
+| Modul belum aktif | Menu tabungan tidak tampil |
+| Masa langganan habis | Semua data tetap bisa dilihat dan diunduh, tetapi tidak bisa mencatat transaksi baru |
+| Pemeriksaan aturan daerah belum selesai | Transaksi tabungan baru ditolak sampai tim Cendekia mencatat hasil pemeriksaannya |

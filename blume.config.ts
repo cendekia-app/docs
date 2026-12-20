@@ -45,6 +45,7 @@ export default defineConfig({
   },
 
   navigation: {
+    sidebar: { display: "group" },
     actions: [{ label: "Situs Cendekia", href: website }],
     cta: { label: "Masuk", href: app },
   },

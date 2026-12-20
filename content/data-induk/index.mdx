@@ -1,24 +1,28 @@
 ---
 title: Data induk
-description: Data lembaga, murid, wali, dan pegawai yang disimpan sekali dan dipakai oleh semua modul.
+description: Data sekolah dan orang yang disimpan sekali lalu dipakai semua modul, beserta siapa yang mengelolanya.
 icon: database
 ---
 
-Data induk adalah fondasi Cendekia. Profil lembaga, tahun ajaran, rombel, murid, wali, dan pegawai disimpan sekali,
-lalu dipakai oleh setiap modul. Data induk sudah termasuk di setiap modul.
+Data induk adalah fondasi Cendekia. Tahun ajaran, rombel, murid, wali, dan pegawai disimpan sekali, lalu dipakai oleh
+setiap modul. Data induk sudah termasuk di setiap modul. Operator yang mengubahnya, peran lain membaca sesuai haknya.
 
-| Kelompok | Isi |
-| --- | --- |
-| Lembaga | Profil, identitas lembaga, struktur organisasi, tahun ajaran, kalender pendidikan, jam pelajaran, rombel, mata pelajaran, pembagian mengajar, ruang |
-| Orang | Murid, wali, pegawai, komite |
-| Kualitas data | Impor, sinkron Dapodik, duplikat, kesiapan cut-off, kartu digital, mutasi murid |
+<Shot id="dash-operator" alt="Beranda operator: jumlah murid, wali terkait, kartu aktif, pegawai, murid per tingkat, dan kelengkapan data." />
 
-## Wali dan murid
+| Bagian | Isi | Panduan |
+| --- | --- | --- |
+| Sekolah | Tahun ajaran dan semester, tingkat, rombel, wali kelas | [Tahun ajaran dan rombel](/data-induk/rombel) |
+| Orang | Murid, wali, pegawai | [Murid, wali, dan pegawai](/data-induk/murid-dan-wali) |
+| Kualitas data | Impor, duplikat, kelengkapan | [Impor](/data-induk/impor), [Kelengkapan](/data-induk/kelengkapan) |
 
-Satu wali bisa terhubung ke beberapa anak, dengan satu wali utama yang jelas. Data ganda ditandai supaya satu murid
-tetap satu catatan.
+## Satu yayasan, satu data orang
 
-## Kesiapan data
+Satu murid bisa terdaftar di beberapa sekolah dalam yayasan yang sama, dan satu wali dikenali sebagai orang yang sama
+di semua sekolah yayasannya. Satu wali bisa terhubung ke beberapa anak, dengan satu wali utama per murid.
 
-Operator melihat **Kesiapan data** di dasbornya: kemajuan setiap langkah yang perlu selesai sebelum tabungan dan modul
-lain dipakai.
+## Data sensitif
+
+- NIK selalu tampil tersamar, misalnya "************3456". Tombol **Tampilkan** menulis "Melihat NIK dicatat di log
+  aktivitas", dan setiap kali NIK dibuka tercatat.
+- Tanggal lahir, alamat, nomor telepon, dan email juga tercatat setiap kali dibuka.
+- Pengurus yayasan tidak pernah melihat NIK murid.

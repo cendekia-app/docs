@@ -1,0 +1,64 @@
+---
+title: Mencatat setoran kelas
+sidebar:
+  label: Setoran kelas
+description: Wali kelas mencatat setoran seluruh kelas dengan nominal saran, lalu mencetak struk untuk setiap murid.
+icon: users-round
+---
+
+Setoran kelas dicatat oleh wali kelas untuk murid di rombelnya. Setiap baris menjadi setoran yang menunggu sampai
+bendahara menghitung uangnya.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Wali kelas, untuk murid di rombelnya sendiri"],
+    ["Kapan", "Setiap hari sekolah, sebelum uang diserahkan ke bendahara"],
+    ["Perlu ada", "Jalur setoran kelas dinyalakan di aturan sekolah"],
+    ["Hasilnya", "Setoran menunggu dihitung bendahara, dan satu struk per murid"],
+  ]}
+/>
+
+<Shot id="class-today" alt="Setoran hari ini Kelas 4B: daftar murid dengan saldo, setoran biasanya, dan kolom jumlah hari ini, serta amplop kelas." />
+
+<Steps>
+  <Step title="Buka Setoran hari ini">
+    Daftar murid tampil sesuai urutan kelas. Nominal saran sudah terisi dan ditandai "saran".
+  </Step>
+  <Step title="Sesuaikan nominal">
+    Ubah nominal yang berbeda dari uang yang diterima, dan kosongkan murid yang tidak menabung. Total ikut berubah saat
+    Anda mengetik.
+  </Step>
+  <Step title="Simpan setoran">
+    Cendekia menampilkan jumlah murid dan total sebelum menyimpan. Semua baris tersimpan bersama, atau tidak ada yang
+    tersimpan.
+  </Step>
+  <Step title="Cetak struk">
+    Satu slip per murid, 8 slip per halaman A4. Slip menulis "Menunggu dihitung bendahara", saldo, dan jumlah yang
+    masih menunggu.
+  </Step>
+</Steps>
+
+## Dari mana nominal saran
+
+Saran diambil dari nilai tengah 4 setoran terakhir murid itu pada hari yang sama dalam pekan. Kalau belum ada, dari
+nilai tengah setoran kelas pada 4 hari yang sama sebelumnya. Kalau belum ada juga, kolomnya kosong. Saran selalu
+berupa nominal yang pernah benar-benar disetor.
+
+Catatan aktivitas mencatat apakah nominal yang disimpan sama dengan saran. Jadi periksa setiap baris, jangan simpan
+saran begitu saja.
+
+<Shot id="class-history" alt="Mutasi setoran Kelas 4B: total diserahkan, setoran per hari, dan jejak amplop hari ini sampai masuk saldo murid." />
+
+## Kasus
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Koneksi putus saat mengetik atau menyimpan | Draf tetap di perangkat dengan tulisan "Belum terkirim, tersimpan di perangkat", lalu terkirim sekali saat koneksi kembali |
+| Tombol simpan tertekan dua kali | Setoran hanya tercatat sekali |
+| Murid bukan anggota kelas Anda hari itu | Baris itu ditolak |
+| Rekening murid dibekukan | Setoran tetap diterima |
+| Rekening murid ditutup | Baris itu ditolak |
+| Jalur setoran kelas tidak diaktifkan sekolah | Setoran ditolak. Lihat [aturan sekolah](/administrasi/aturan-sekolah) |
+| Kas hari ini sudah ditutup | Setoran dicatat untuk hari sekolah berikutnya |
+| Salah ketik setelah tersimpan | Minta [koreksi setoran](/tabungan/setoran/koreksi) |

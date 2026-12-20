@@ -1,0 +1,58 @@
+---
+title: Menutup kas harian
+sidebar:
+  label: Tutup kas
+description: Bendahara menghitung uang brankas per pecahan, mencocokkannya dengan catatan, lalu mengunci hari dan mencetak berita acara.
+icon: lock
+---
+
+Setiap hari sekolah, bendahara menutup kas: menghitung uang brankas per pecahan, mencocokkannya dengan catatan, lalu
+mengunci hari itu. Selisih ketahuan di hari yang sama dan tercatat atas nama yang menguncinya.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Bendahara"],
+    ["Kapan", "Akhir setiap hari sekolah (bawaan 15.00)"],
+    ["Perlu ada", "Semua serah terima hari itu selesai, dan hari sebelumnya sudah ditutup"],
+    ["Hasilnya", "Hari terkunci dan berita acara tutup kas bernomor"],
+  ]}
+/>
+
+<Shot id="cash-closing" alt="Tutup buku harian: kas menurut buku, kas dihitung, selisih, dan lima langkah dari cocokkan meja sampai tutup buku." />
+
+<Steps>
+  <Step title="Hitung per pecahan">
+    Isi jumlah lembar dan keping setiap pecahan. Urutannya uang kertas lalu koin, dari yang terbesar. Total hitungan
+    berjalan saat Anda mengetik.
+  </Step>
+  <Step title="Simpan hitungan">
+    Baru setelah disimpan, Cendekia menampilkan jumlah seharusnya beserta rinciannya: saldo awal, serah terima yang
+    diterima, pelunasan, uang dari dan ke bank, penarikan, dan pembayaran keperluan.
+  </Step>
+  <Step title="Hitung ulang bila perlu">
+    Setiap hitungan ulang disimpan. Hitungan lama tidak hilang.
+  </Step>
+  <Step title="Kunci hari">
+    Kalau ada selisih, catatan sebab wajib diisi. Setelah dikunci, berita acara bernomor bisa diunduh.
+  </Step>
+</Steps>
+
+## Berita acara
+
+Berita acara tutup kas memuat kop sekolah, nomor, rincian, hitungan per pecahan, selisih dan catatannya, kas setiap
+staf saat dikunci, serta kolom tanda tangan bendahara dan kepala sekolah. Tanda tangan dibubuhkan di kertas.
+
+## Kasus
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Tanggal yang ditutup masih di masa depan | Ditolak |
+| Hari itu sudah dikunci | Ditolak |
+| Hari sebelumnya ada transaksi dan belum dikunci | Ditolak. Hari dikunci berurutan |
+| Masih ada serah terima terbuka atau berselisih | Ditolak sampai selesai |
+| Pecahan tidak ada di daftar sekolah, atau dua kali | Ditolak. Daftar pecahan diatur di [aturan sekolah](/administrasi/aturan-sekolah) |
+| Hitungan berbeda dan catatan kosong | Kunci ditolak sampai catatan diisi |
+| Ada transaksi setelah hari dikunci | Dicatat untuk hari sekolah berikutnya, dan layar menampilkan pemberitahuannya |
+| Hitungan kurang | Kekurangan dicatat atas nama bendahara yang mengunci |
+| Hitungan lebih | Kelebihan dicatat di akun penampung |

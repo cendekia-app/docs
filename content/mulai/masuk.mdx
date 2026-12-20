@@ -1,24 +1,43 @@
 ---
 title: Masuk ke Cendekia
-description: Alamat untuk masuk ke Cendekia dan siapa yang membuatkan akun untuk staf sekolah.
+description: Cara staf mendapat akses lewat undangan, masuk dengan Google atau kode email, dan mengamankan akun.
 icon: log-in
 ---
 
-Cendekia dibuka di peramban, di [`login.cendekia.app`](https://login.cendekia.app/). Tidak ada aplikasi yang perlu
-dipasang.
+Cendekia dibuka di peramban, di [`login.cendekia.app`](https://login.cendekia.app/). Tidak ada kata sandi: staf masuk
+dengan akun Google atau dengan kode sekali pakai yang dikirim ke email.
 
-## Akun staf
+## Undangan
 
-Akun staf dibuat oleh operator sekolah di **Administrasi**, lalu **Pengaturan** dan **Pengguna**. Operator juga
-menentukan peran setiap akun, misalnya bendahara, teller, atau wali kelas. Satu orang bisa memegang lebih dari satu
-peran, dan peran diganti dari menu di kiri bawah.
+Staf tidak mendaftar sendiri. Operator atau kepala sekolah mengundang staf dari data pegawai, dengan satu email dan
+satu atau beberapa peran. Undangan dikirim ke email itu dan berlaku 7 hari.
 
-## Wali murid dan murid
+<Steps>
+  <Step title="Buka tautan undangan">
+    Halaman undangan menulis "Anda diundang ke … sebagai …" beserta batas waktunya.
+  </Step>
+  <Step title="Pilih cara masuk">
+    Pilih **Lanjutkan dengan Google**, atau **Kirim kode ke email** lalu ketik kodenya.
+  </Step>
+  <Step title="Lindungi akun">
+    Bendahara dan operator wajib memasang langkah kedua dengan aplikasi autentikator. Simpan kode cadangannya di tempat
+    yang aman.
+  </Step>
+</Steps>
 
-Wali murid dan murid hanya melihat **Beranda** dan tabungannya sendiri. Wali yang punya beberapa anak di sekolah yang
-sama melihat semua anaknya dari satu akun.
+Email yang dipakai untuk masuk harus sama dengan email di undangan. Satu akun bisa punya beberapa peran sekaligus,
+misalnya wali kelas yang juga teller.
 
-:::warning
-PIN wali dipakai untuk menyetujui penarikan dan potongan di meja tabungan. PIN tidak pernah diminta lewat pesan atau
-telepon. Lupa PIN diurus langsung di sekolah bersama petugas.
+## Kasus yang sering terjadi
+
+| Situasi | Yang tampil | Yang perlu dilakukan |
+| --- | --- | --- |
+| Tautan sudah lewat 7 hari | "Tautan undangan ini sudah tidak berlaku" | Minta operator mengirim ulang undangan |
+| Undangan dikirim ulang | Tautan lama berhenti bekerja | Pakai tautan di email terbaru |
+| Masuk dengan email lain | "Akun Google atau email yang Anda pakai berbeda dengan email undangan" | Masuk dengan email undangan |
+| Akun dinonaktifkan | Cendekia mengeluarkan Anda dan memberi tahu sebabnya | Hubungi operator atau kepala sekolah |
+| Ganti email | Operator mengatur ulang akses masuk ke email baru | Terima undangan baru di email itu |
+
+:::note
+Akun yang dinonaktifkan tidak dihapus. Riwayat dan perannya tetap tersimpan, dan akun bisa diaktifkan lagi.
 :::

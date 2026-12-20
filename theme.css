@@ -237,6 +237,31 @@
   line-height: 1.65;
   color: var(--text);
 }
+.cd-spec-brief {
+  margin: 20px 0 28px;
+  padding: 4px 20px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-row);
+  background: var(--tile);
+}
+.cd-spec.cd-spec-brief > div {
+  grid-template-columns: 104px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+}
+.cd-spec.cd-spec-brief dt,
+.cd-spec.cd-spec-brief dd {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.cd-spec.cd-spec-brief dt {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.cd-spec-brief > div:last-child {
+  border-bottom: 0;
+}
 @media (max-width: 560px) {
   .cd-spec > div {
     grid-template-columns: 1fr;
@@ -597,8 +622,18 @@ footer:has(.cd-foot) {
   background: var(--tile);
 }
 .cd-shot.narrow img {
-  max-width: 400px;
+  max-width: 420px;
   margin: 0 auto;
+}
+/* Each shot has a light and a dark picture; the reader's theme picks one. */
+.cd-shot .cd-shot-dark {
+  display: none;
+}
+:root[data-theme="dark"] .cd-shot:has(.cd-shot-dark) .cd-shot-light {
+  display: none;
+}
+:root[data-theme="dark"] .cd-shot .cd-shot-dark {
+  display: block;
 }
 .cd-shot figcaption {
   margin-top: 10px;

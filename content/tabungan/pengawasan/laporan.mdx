@@ -1,0 +1,57 @@
+---
+title: Mengunduh laporan tabungan
+sidebar:
+  label: Laporan
+description: Laporan tabungan per murid, kelas, sekolah, dan yayasan, laporan mingguan untuk kepala sekolah, dan rekening tidak aktif.
+icon: file-text
+---
+
+Setiap angka laporan dihitung dari catatan yang sama dengan saldo, jadi totalnya selalu sama sampai ke rupiah.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Bendahara, kepala sekolah, dan pengurus yayasan. Wali kelas untuk kelasnya"],
+    ["Kapan", "Setiap hari, pekan, atau bulan sesuai jenis laporan"],
+    ["Hasilnya", "Berkas laporan yang totalnya sama dengan saldo sampai ke rupiah"],
+  ]}
+/>
+
+<Shot id="reports" alt="Halaman Laporan: laporan kas harian, rekap setoran per kelas, saldo per murid, dan pemakaian per pos biaya." />
+
+## Jenis laporan
+
+| Laporan | Isi | Untuk |
+| --- | --- | --- |
+| Rekening murid | Saldo awal, total per jenis mutasi, saldo akhir, dan setiap mutasi dengan saldo berjalan | Bendahara, kepala sekolah, wali kelas untuk kelasnya |
+| Kelas | Satu baris per murid: saldo awal, setoran, potongan, penarikan, koreksi, saldo akhir, dan total kelas | Bendahara, kepala sekolah, wali kelas untuk kelasnya |
+| Sekolah | Satu baris per rombel dengan angka yang sama, dan total sekolah | Bendahara, kepala sekolah |
+| Yayasan | Satu baris per sekolah dengan tanggal tutup kas terakhir dan angkanya per tanggal yang sama | Pengurus yayasan |
+| Rekening tidak aktif | Rekening aktif tanpa mutasi selama jumlah hari tertentu, bawaannya 180 hari | Bendahara, kepala sekolah |
+
+Rumus setiap baris: saldo akhir = saldo awal + setoran − potongan − penarikan + koreksi.
+
+## Mengunduh
+
+1. Pilih periode. Bawaannya bulan ini, paling panjang 366 hari, dan tidak boleh melewati hari ini.
+2. Tekan **Unduh Excel** atau **Unduh PDF**. Layar menulis "Sedang disiapkan…".
+3. Tekan **Unduh**. Tautannya berlaku 15 menit. Setelah itu tampil "Tautan kedaluwarsa, minta lagi".
+
+Satu orang paling banyak menyiapkan 3 unduhan sekaligus. Salinan laporan dihapus setelah 7 hari, tetapi catatannya tetap
+ada dan laporan bisa diunduh lagi.
+
+## Laporan mingguan
+
+Setiap Senin pukul 05.00 WIB, Cendekia menyusun laporan pekan sebelumnya untuk kepala sekolah. Isinya per petugas:
+pembatalan dan koreksi setoran, selisih amplop, dan serah terima yang terlambat. Petugas dengan catatan terbanyak tampil
+paling atas.
+
+<Shot id="weekly-report" alt="Laporan mingguan: catatan per petugas berisi pembatalan, koreksi setoran, selisih amplop, dan serah terlambat." />
+
+Angka di laporan mingguan bukan berarti ada kesalahan. Laporan ini menunjukkan siapa yang perlu ditanya lebih dulu.
+Laporan yang sudah terbit tidak pernah diubah.
+
+## Privasi
+
+Laporan hanya memuat nama murid bila perlu, dan tidak pernah memuat NISN, NIK, kontak wali, atau PIN. Setiap kali
+laporan berisi nama atau saldo dibuka atau diunduh, kejadiannya tercatat di [log aktivitas](/administrasi/log-aktivitas).

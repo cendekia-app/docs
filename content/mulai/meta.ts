@@ -1,4 +1,4 @@
 export default {
   title: "Mulai",
-  pages: ["masuk", "peran", "menu"],
+  pages: ["masuk", "menu", "kotak-tugas", "peran", "persiapan-sekolah", "modul"],
 };

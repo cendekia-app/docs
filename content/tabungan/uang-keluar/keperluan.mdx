@@ -1,0 +1,56 @@
+---
+title: Mengatur keperluan dan membayar penerima
+sidebar:
+  label: Keperluan
+description: Daftar keperluan untuk potongan, diusulkan operator dan diputuskan kepala sekolah, serta pembayaran ke penerima.
+icon: tags
+---
+
+Keperluan adalah tujuan pemakaian tabungan yang disetujui sekolah. Setiap potongan selalu ditujukan ke satu keperluan,
+sehingga tidak ada potongan dengan alasan bebas.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Operator mengusulkan keperluan, bendahara mencatat pembayaran, kepala sekolah memutuskan keduanya"],
+    ["Kapan", "Sebelum potongan pertama untuk sebuah kegiatan, dan saat uangnya dibayarkan ke penerima"],
+    ["Hasilnya", "Daftar keperluan aktif untuk potongan, dan pembayaran yang tercatat keluar"],
+  ]}
+/>
+
+<Shot id="purposes" alt="Daftar keperluan dengan status, batas per murid, jumlah dipakai, dan dana terkumpul." />
+
+## Status keperluan
+
+| Perubahan | Diusulkan | Diputuskan |
+| --- | --- | --- |
+| Keperluan baru, dengan batas nominal opsional | Operator | Kepala sekolah |
+| Menonaktifkan keperluan aktif | Operator | Kepala sekolah |
+| Mengaktifkan lagi keperluan nonaktif | Operator | Kepala sekolah |
+
+Keperluan tidak pernah dihapus dan namanya tidak pernah diganti, supaya catatan lama tetap berlabel benar. Usulan yang
+ditolak dicatat beserta alasannya.
+
+## Pembayaran ke penerima
+
+<Shot id="purpose-payments" alt="Pembayaran keperluan bulan ini: keperluan dan penerima, sumber dana, status persetujuan, dan jumlah." />
+
+Uang yang terkumpul untuk sebuah keperluan dibayarkan ke penerimanya, misalnya penyedia bus kegiatan.
+
+<Steps>
+  <Step title="Bendahara mencatat pembayaran">
+    Isi keperluan, nominal, sumber uang (brankas atau rekening bank), penerima, dan nomor bukti.
+  </Step>
+  <Step title="Kepala sekolah memutuskan">
+    Kepala sekolah menyetujui, atau menolak dengan alasan. Uang baru tercatat keluar setelah disetujui.
+  </Step>
+</Steps>
+
+## Kasus
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Nama keperluan sama dengan yang sudah ada | Ditolak, huruf besar kecil dan spasi tidak dibedakan |
+| Pembayaran melebihi uang terkumpul | Ditolak |
+| Brankas atau rekening bank tidak cukup | Ditolak |
+| Kepala sekolah yang mencatat pembayaran | Persetujuan harus oleh orang lain |

@@ -1,26 +1,70 @@
 ---
-title: Impor data
-description: Mengunggah data murid, wali, dan pegawai dari Excel atau EMIS dalam tiga langkah.
+title: Mengimpor data dari Excel
+sidebar:
+  label: Impor data
+description: Mengunggah pegawai, rombel, murid, dan wali dari template Excel dalam tiga langkah, dengan pemeriksaan sebelum disimpan.
 icon: upload
 ---
 
-Operator mengimpor data dari berkas Excel atau EMIS di **Impor data**. Baris yang salah ditandai sebelum disimpan, lalu
-semua baris disimpan sebagai satu batch.
+Operator mengimpor data dari template Excel lewat **Impor data**. Tidak ada data yang masuk sebelum operator menekan
+**Simpan**. Pemeriksaan selalu dijalankan dulu dan bisa diulang.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Operator"],
+    ["Kapan", "Saat sekolah mulai memakai Cendekia, dan saat ada murid baru dalam jumlah banyak"],
+    ["Perlu ada", "Template Excel dari Cendekia, terisi"],
+    ["Hasilnya", "Data murid, wali, dan rombel tersimpan setelah Anda menekan Simpan"],
+  ]}
+/>
+
+<Shot id="import" alt="Halaman Impor data dengan langkah Unggah, Periksa, Simpan, kolom unggah berkas, dan ringkasan kelengkapan data." />
+
+## Template
+
+Unduh template dari halaman impor. Isinya lembar **Pegawai**, **Rombel**, **Siswa**, **Wali**, dan **Petunjuk**. Kolom
+nomor identitas sudah berformat teks, dan nilai tetap seperti jenis kelamin dan tingkat berupa pilihan. Satu jenis data
+juga bisa diunggah sebagai CSV.
+
+## Tiga langkah
 
 <Steps>
   <Step title="Unggah">
-    Pilih berkas Excel atau EMIS.
+    Pilih berkas `.xlsx` atau `.csv` dan semester tujuan. Paling besar 5 MB dan 5.000 baris per lembar.
   </Step>
   <Step title="Periksa">
-    Cendekia menandai baris yang salah dan data yang mungkin ganda, dan menunjukkan kelengkapan data terhadap target
-    95%. Baca peringatannya, lalu centang **Saya sudah membaca peringatan**.
+    Cendekia memeriksa setiap baris dan menampilkan hitungan per lembar, misalnya "120 baru, 15 diperbarui, 3 tidak
+    berubah, 2 bermasalah". Baris bermasalah tampil paling atas. **Unduh laporan kesalahan** menunjukkan lembar,
+    baris, kolom, dan penjelasannya.
   </Step>
   <Step title="Simpan">
-    Simpan batch. Murid, wali, dan pegawai langsung bisa dipakai di semua modul.
+    **Simpan** baru aktif setelah tidak ada kesalahan dan Anda mencentang "Saya sudah memeriksa peringatan ini".
+    Semua baris disimpan bersama, berurutan: pegawai, rombel, murid, penempatan, wali.
   </Step>
 </Steps>
 
-:::warning
-Berkas impor berisi data pribadi murid dan wali. Simpan berkasnya hanya di perangkat sekolah, dan hapus salinan yang
-tidak diperlukan setelah impor selesai.
-:::
+Baris yang bermasalah bisa dikeluarkan dari impor, lalu seluruh impor diperiksa ulang. Halaman impor tetap aman kalau
+dimuat ulang atau koneksi putus: prosesnya selesai atau dibatalkan seluruhnya.
+
+## Kesalahan yang sering muncul
+
+| Masalah | Sebab | Perbaikan |
+| --- | --- | --- |
+| Nomor identitas sebagai angka | Sel NISN, NIK, NIS, NIP, atau NUPTK berformat angka sehingga nol di depan hilang | Ubah sel menjadi teks lalu ketik ulang |
+| Rumus tidak diizinkan | Sel berisi rumus | Tempel sebagai nilai |
+| Data tidak ditemukan | Rombel atau wali kelas yang disebut tidak ada di berkas maupun di Cendekia | Tambahkan di lembar yang sesuai |
+| Ganda di berkas | Dua baris dengan NISN, NIS, NIK, NIP, NUPTK, email, atau nama rombel yang sama | Hapus salah satu |
+| Mungkin ganda | Nama dan tanggal lahir sama dengan murid lain | Periksa. Ini peringatan, bukan kesalahan |
+| Lebih dari satu wali utama | Satu murid punya dua wali bertanda utama | Pilih satu |
+| Kuota murid terlampaui | Impor melebihi batas murid aktif yayasan | Hubungi Cendekia |
+| Format berkas tidak didukung | `.xls` lama atau berkas makro | Simpan ulang sebagai `.xlsx` |
+| Pratinjau sudah usang | Data berubah sejak pemeriksaan | Periksa ulang, lalu simpan |
+
+Tanggal boleh ditulis sebagai tanggal Excel, `DD/MM/YYYY`, atau `DD-MM-YYYY`.
+
+## Ekspor
+
+Setiap daftar punya tombol **Ekspor** ke CSV atau Excel, dengan filter yang sedang dipakai. Isinya hanya data yang boleh
+Anda lihat, NIK ditulis tersamar, dan berkasnya dihapus setelah 24 jam. Paling banyak 50.000 baris dan 3 ekspor
+sekaligus.

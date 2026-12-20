@@ -1,0 +1,52 @@
+---
+title: Menerima setoran di meja
+sidebar:
+  label: Setoran di meja
+description: Teller atau bendahara mencatat setoran satu murid di meja tabungan dengan memindai kartu.
+icon: scan-line
+---
+
+Di meja tabungan, teller atau bendahara mencatat setoran satu murid sekaligus. Uangnya masuk ke kas petugas yang
+mencatat sampai diserahkan.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Teller atau bendahara"],
+    ["Kapan", "Saat murid atau wali menabung di meja tabungan"],
+    ["Perlu ada", "Jalur meja teller dinyalakan di aturan sekolah"],
+    ["Hasilnya", "Setoran menunggu dihitung bendahara, dan struk untuk murid"],
+  ]}
+/>
+
+<Shot id="teller-desk" alt="Meja setoran teller: pindai kartu murid atau cari nama, uang di laci, dan transaksi terakhir." />
+
+<Steps>
+  <Step title="Temukan murid">
+    Pindai kartu dengan kamera perangkat, atau cari nama murid.
+  </Step>
+  <Step title="Isi nominal">
+    Nominal saran diambil dari setoran murid itu pada hari yang sama dalam pekan.
+  </Step>
+  <Step title="Simpan dan cetak struk">
+    Setoran menunggu dihitung bendahara. Struk diberikan kepada murid.
+  </Step>
+</Steps>
+
+Di halaman yang sama ada kartu **Penarikan menunggu PIN wali** untuk permintaan yang sedang menunggu di meja.
+
+<Shot id="teller-history" alt="Mutasi meja teller hari ini: setoran tunai, lewat kartu, potong biaya, dan daftar transaksi." />
+
+## Sebelum dipakai
+
+Setoran di meja hanya bisa dipakai kalau sekolah mengaktifkan jalur **teller** di
+[aturan sekolah](/administrasi/aturan-sekolah). Bawaannya hanya setoran kelas.
+
+## Kasus
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Kartu diblokir | "Kartu diblokir. Saldo tetap aman." Cari murid dengan nama |
+| Jalur teller belum aktif | Setoran ditolak |
+| Rekening murid ditutup | Setoran ditolak |
+| Koneksi putus | Isian tetap ada dan dikirim ulang sekali saat koneksi kembali |

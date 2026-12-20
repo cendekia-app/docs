@@ -1,0 +1,56 @@
+---
+title: Memotong tabungan untuk keperluan
+sidebar:
+  label: Potongan
+description: Memotong tabungan untuk keperluan sekolah yang aktif, untuk satu murid, beberapa murid, atau satu kelas, dengan PIN wali.
+icon: receipt
+---
+
+Potongan memakai tabungan murid untuk keperluan yang sudah disetujui sekolah, misalnya kegiatan kelas. Tidak ada
+potongan otomatis: setiap potongan menunggu PIN wali di meja sebelum saldo berubah.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Bendahara meminta, wali menyetujui dengan PIN wali di meja"],
+    ["Kapan", "Saat tabungan dipakai untuk keperluan sekolah, misalnya kegiatan kelas"],
+    ["Perlu ada", "Keperluannya sudah aktif"],
+    ["Hasilnya", "Saldo berkurang setelah wali menyetujui, dan uangnya terkumpul di keperluan itu"],
+  ]}
+/>
+
+<Shot id="deduction-request" alt="Formulir Minta potongan: pilih keperluan, kelas atau murid, dan jumlah per murid, dengan jumlah murid dan totalnya." narrow />
+
+## Meminta potongan
+
+Bendahara memilih keperluan dari daftar keperluan aktif (tanpa ketik bebas), mengisi nominal, lalu memilih sasaran:
+
+- **Beberapa rekening:** satu potongan untuk setiap rekening yang dipilih.
+- **Satu kelas:** satu potongan untuk setiap murid aktif di rombel itu pada hari itu.
+
+Sebelum dikirim, layar menunjukkan jumlah murid yang akan dipotong, totalnya, dan murid yang dilewati beserta sebabnya.
+Potongan berlaku sampai batas hari yang diatur sekolah, bawaannya 14 hari.
+
+## Persetujuan wali
+
+<Shot id="deductions" alt="Daftar potongan dengan tab Menunggu, Sah, dan Lampau, serta status Menunggu PIN wali." />
+
+Wali datang ke meja tabungan, melihat murid, keperluan, nominal, dan peminta, lalu mengetik PIN wali untuk menyetujui
+atau menolak. Persetujuan tidak bisa lewat aplikasi atau foto slip bertanda tangan.
+
+Uang potongan yang disetujui terkumpul di keperluan itu sampai dibayarkan ke penerima. Lihat
+[Keperluan](/tabungan/uang-keluar/keperluan).
+
+## Kasus
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Keperluan tidak aktif | Seluruh permintaan ditolak |
+| Nominal di atas batas keperluan atau batas potongan sekolah | Seluruh permintaan ditolak |
+| Murid di kelas itu rekeningnya dibekukan atau ditutup | Murid itu dilewati, dengan sebabnya |
+| Saldo kurang saat wali mengetik PIN | Ditolak, potongan tetap menunggu |
+| Keperluan dinonaktifkan sebelum wali datang | Persetujuan ditolak |
+| Wali menolak | Potongan ditolak, tidak ada uang yang keluar |
+| Peminta atau bendahara membatalkan | Potongan dibatalkan dengan alasan |
+| Lewat batas hari | Potongan kedaluwarsa dalam 15 menit dan tidak bisa disetujui |
+| Peminta melayani PIN potongannya sendiri | "Persetujuan harus oleh orang lain" |

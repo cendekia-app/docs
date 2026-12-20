@@ -1,0 +1,69 @@
+---
+title: Melayani penarikan tabungan
+sidebar:
+  label: Penarikan
+description: Mencatat penarikan tabungan di meja, meminta PIN wali, lalu membayarkan uangnya dari kas teller atau brankas.
+icon: banknote
+---
+
+Penarikan dicatat di meja tabungan oleh teller atau bendahara. Saldo murid baru berkurang setelah wali mengetik PIN
+wali di meja, dan uangnya dibayar dari kas petugas yang mencatat.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Teller atau bendahara mencatat, wali menyetujui dengan PIN wali"],
+    ["Kapan", "Saat wali datang ke meja tabungan"],
+    ["Perlu ada", "Wali sudah punya PIN wali, dan sekolah mengizinkan penarikan"],
+    ["Hasilnya", "Saldo berkurang, uang diserahkan, dan kuitansi bisa dicetak"],
+  ]}
+/>
+
+<Shot id="withdrawals" alt="Daftar penarikan dengan batas per transaksi, tab Menunggu, Sah, dan Lampau, dan status Menunggu PIN wali." />
+
+<Steps>
+  <Step title="Petugas mencatat penarikan">
+    Petugas mencatat murid dan nominal. Teller membayar dari kasnya sendiri, bendahara dari brankas. Permintaan berlaku
+    sampai akhir hari itu.
+  </Step>
+  <Step title="Wali mengetik PIN wali">
+    Petugas lain di meja menyerahkan perangkat kepada wali. Wali mengetik PIN wali 6 angka. Angka disamarkan dan
+    petugas tidak melihatnya.
+  </Step>
+  <Step title="Petugas membayar">
+    Saldo berkurang, uang diserahkan, dan kuitansi bisa dicetak.
+  </Step>
+</Steps>
+
+<Shot id="withdrawal-sheet" alt="Rincian penarikan Aisyah Putri: jumlah, saldo sekarang dan setelahnya, sumber uang, dan status persetujuan wali." narrow />
+
+<Shot id="pin-review" alt="Minta persetujuan wali: murid, keperluan, jumlah, saldo setelahnya, dan nama wali sebelum perangkat diserahkan." narrow />
+
+<Shot id="pin-entry" alt="Layar PIN wali: wali mengetik enam digit PIN, petugas tidak melihat angkanya, dengan tombol Wali menolak." narrow />
+
+## Wali bisa menolak
+
+Wali boleh menolak di meja dengan PIN wali. Permintaan menjadi ditolak dan tidak ada uang yang keluar. Pencatat juga
+bisa membatalkan permintaan yang belum diputuskan, dengan alasan.
+
+## Kasus
+
+| Situasi | Yang tampil atau terjadi |
+| --- | --- |
+| Penarikan dimatikan di aturan sekolah | Permintaan ditolak |
+| Nominal di atas batas penarikan sekolah | Ditolak di kolom nominal |
+| Rekening ditutup | Ditolak |
+| Rekening dibekukan | Permintaan bisa dicatat, tetapi persetujuan ditolak sampai rekening aktif lagi |
+| Saldo murid kurang saat PIN diketik | Ditolak, permintaan tetap menunggu |
+| Kas teller atau brankas kurang | Ditolak, permintaan tetap menunggu |
+| Pencatat menjalankan PIN untuk permintaannya sendiri | "Persetujuan harus oleh orang lain" |
+| PIN salah | "PIN salah. Sisa percobaan: …" |
+| Lima kali salah | "PIN terkunci. Coba lagi pukul …" Atur ulang PIN hanya di sekolah dengan petugas |
+| PIN wali belum dipasang | Ditolak. Operator memasang PIN bersama wali di sekolah |
+| Yang mengetik bukan wali murid itu | Ditolak tanpa memeriksa PIN |
+| Hari berganti sebelum PIN diketik | Permintaan kedaluwarsa. Catat ulang besok |
+| Koneksi putus saat PIN dikirim | Isian tetap ada, kolom PIN dikosongkan dan harus diketik ulang |
+
+:::note
+Wali kelas tidak mengajukan penarikan. Penarikan selalu dicatat di meja tabungan.
+:::

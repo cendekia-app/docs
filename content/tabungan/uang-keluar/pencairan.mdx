@@ -1,0 +1,63 @@
+---
+title: Mencairkan tabungan
+sidebar:
+  label: Pencairan
+description: Mencairkan tabungan murid secara terjadwal per kelas, atau saat murid lulus, pindah, atau keluar.
+icon: wallet-cards
+---
+
+Pencairan mengembalikan seluruh saldo tabungan murid kepada wali. Ada dua jenis: pencairan terjadwal per kelas, dan
+pencairan penutupan saat murid tidak lagi bersekolah.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Bendahara membuat jadwal, kepala sekolah menyetujui, petugas meja membayar"],
+    ["Kapan", "Pada tanggal pencairan sekolah, atau saat murid tidak lagi bersekolah"],
+    ["Perlu ada", "Tanggal pencairan diatur di aturan sekolah"],
+    ["Hasilnya", "Saldo murid dibayarkan kepada wali dengan PIN wali"],
+  ]}
+/>
+
+## Pencairan terjadwal
+
+<Steps>
+  <Step title="Bendahara membuat jadwal">
+    Pilih rombel dan tanggal pencairan dari tanggal yang diizinkan aturan sekolah. Setiap murid bersaldo mendapat satu
+    baris.
+  </Step>
+  <Step title="Kepala sekolah menyetujui">
+    Kepala sekolah yang bukan pembuatnya menyetujui. Jadwal menjadi terbuka.
+  </Step>
+  <Step title="Petugas membayar di meja">
+    Mulai tanggal pencairan, teller atau bendahara membayar setiap baris dengan PIN wali. Layar menulis "Serahkan
+    perangkat kepada wali murid".
+  </Step>
+  <Step title="Bendahara menutup jadwal">
+    Setelah tanggalnya lewat, bendahara menutup jadwal. Baris yang belum diambil menjadi "Belum diambil" dan tetap bisa
+    dibayar.
+  </Step>
+</Steps>
+
+Status setiap baris: **Menunggu**, **Dibayar**, **Belum diambil**, **Dibatalkan**. **Cetak daftar** mencetak daftar
+pencairan untuk ditandatangani.
+
+## Pencairan saat murid keluar
+
+Saat operator mencatat murid lulus, pindah, atau keluar, rekening yang saldonya nol langsung ditutup. Kalau masih ada
+saldo, Cendekia membuat pencairan penutupan. Setelah dibayar, rekening ditutup dan kartunya diblokir. Kalau murid
+diaktifkan kembali, pencairan yang belum dibayar dibatalkan dan rekening tetap aktif.
+
+## Kasus
+
+| Situasi | Yang tampil atau terjadi |
+| --- | --- |
+| Tanggal tidak ada di aturan sekolah atau sudah lewat | Jadwal ditolak |
+| Kelas sudah punya jadwal di tanggal itu | Jadwal ditolak |
+| Tidak ada murid bersaldo | Jadwal ditolak |
+| Dibayar sebelum tanggal pencairan | Ditolak |
+| Masih ada potongan atau penarikan yang menunggu | "Masih ada permintaan potongan yang menunggu. Selesaikan dulu" |
+| Rekening dibekukan | Ditolak |
+| Kas pembayar kurang | Ditolak |
+| PIN salah atau terkunci | Sama seperti [penarikan](/tabungan/uang-keluar/penarikan#kasus) |
+| Membatalkan jadwal yang sudah ada baris dibayar | Ditolak |

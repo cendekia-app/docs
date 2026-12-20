@@ -1,0 +1,42 @@
+---
+title: Memeriksa rekonsiliasi
+sidebar:
+  label: Rekonsiliasi
+description: Memastikan total kewajiban kepada murid sama dengan uang yang dipegang sekolah, per hari terakhir yang sudah ditutup.
+icon: scale
+---
+
+Rekonsiliasi membandingkan semua yang menjadi kewajiban sekolah dengan semua uang yang dipegang sekolah, per hari
+terakhir yang sudah ditutup.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Bendahara dan kepala sekolah"],
+    ["Kapan", "Setelah tutup kas, untuk hari terakhir yang sudah ditutup"],
+    ["Hasilnya", "Status Seimbang, atau Ada selisih beserta angkanya"],
+  ]}
+/>
+
+<Shot id="reconciliation" alt="Halaman Rekonsiliasi dengan status Seimbang, rincian kewajiban dan uang yang dipegang, serta daftar rekening tidak aktif." />
+
+| Kewajiban sekolah | Uang yang dipegang |
+| --- | --- |
+| Total tabungan murid | Brankas, sesuai hitungan tutup kas |
+| Uang terkumpul untuk keperluan | Rekening bank sekolah |
+| Akun penampung kelebihan | Kas staf yang sudah dihitung |
+
+Hasilnya **Seimbang** dalam hijau, atau **Ada selisih Rp…** dalam merah, beserta tanggal yang dipakai.
+
+## Kasus
+
+| Situasi | Yang terjadi |
+| --- | --- |
+| Belum ada hari yang ditutup | Rekonsiliasi belum bisa dihitung. Tutup kas lebih dulu |
+| Hari ini belum ditutup | Rekonsiliasi memakai hari terakhir yang sudah ditutup |
+| Ada selisih | Telusuri lewat [laporan](/tabungan/pengawasan/laporan), mutasi, dan berita acara [tutup kas](/tabungan/kas/tutup-kas) |
+
+Kas staf ditampilkan sebagai satu total untuk sekolah, supaya bendahara tidak melihat kas seorang staf sebelum
+dihitung.
+
+Cendekia juga mencocokkan catatannya sendiri setiap malam. Kalau ada yang tidak cocok, tim Cendekia yang menelusurinya.

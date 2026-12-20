@@ -1,0 +1,59 @@
+---
+title: Mengoreksi setoran
+sidebar:
+  label: Koreksi setoran
+description: Memperbaiki setoran yang salah catat lewat permintaan koreksi yang disetujui kepala sekolah.
+icon: undo-2
+---
+
+Setoran yang sudah tersimpan tidak bisa diubah atau dihapus. Kesalahan diperbaiki dengan permintaan koreksi yang
+disetujui kepala sekolah, dan struk koreksi dicetak untuk wali.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Pemilik setoran meminta, kepala sekolah memutuskan"],
+    ["Kapan", "Saat setoran yang sudah tersimpan ternyata salah catat"],
+    ["Hasilnya", "Entri koreksi dan struk koreksi untuk wali. Setoran lama tetap tercatat"],
+  ]}
+/>
+
+<Shot id="approvals" alt="Halaman Persetujuan: antrean permintaan di kiri dan rinciannya di kanan, dengan tombol Tolak dan Setujui." />
+
+## Siapa bisa meminta
+
+Bendahara, teller, atau wali kelas pemilik setoran itu. Permintaan wajib memuat alasan 10 sampai 500 karakter dan,
+bila perlu, nominal yang benar. Tanpa nominal baru, setoran dianggap batal.
+
+## Alurnya
+
+<Steps>
+  <Step title="Pemilik setoran meminta koreksi">
+    Koreksi tercatat menunggu persetujuan. Peminta bisa membatalkannya selama belum diputuskan.
+  </Step>
+  <Step title="Kepala sekolah memutuskan">
+    Kepala sekolah yang bukan peminta menyetujui atau menolak dengan alasan.
+  </Step>
+  <Step title="Berikan struk koreksi kepada wali">
+    Struk koreksi menulis selisihnya. Berikan kepada wali seperti struk setoran.
+  </Step>
+</Steps>
+
+## Apa yang berubah
+
+| Setoran yang dikoreksi | Akibatnya |
+| --- | --- |
+| Masih menunggu dihitung | Setoran lama dibatalkan dan diganti setoran baru dengan nominal yang benar. Saldo murid tidak berubah |
+| Sudah masuk saldo, nominal turun | Saldo murid berkurang sebesar selisihnya dan selisih dikembalikan kepada penyetor |
+| Sudah masuk saldo, nominal naik | Saldo murid bertambah sebesar selisihnya |
+
+## Kasus
+
+| Situasi | Yang tampil |
+| --- | --- |
+| Nominal baru sama dengan nominal lama | Ditolak karena tidak ada yang berubah |
+| Kepala sekolah menyetujui permintaannya sendiri | "Persetujuan harus oleh orang lain" |
+| Setoran sedang dalam serah terima terbuka atau berselisih | Persetujuan ditunda sampai serah terima selesai |
+| Setoran sudah pernah dikoreksi | Ditolak |
+| Koreksi turun membuat saldo murid minus | Ditolak |
+| Brankas tidak cukup untuk mengembalikan selisih | Ditolak |
