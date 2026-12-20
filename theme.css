@@ -1,0 +1,833 @@
+/*
+ * Cendekia theme for Blume. Follows the Cendekia marketing site (cendekia-app/website, src/styles/base.css): a white
+ * base, grey tiles, one brand blue, Plus Jakarta Sans, soft rings in place of borders, and a matching dark mode.
+ * DESIGN.md describes every value.
+ */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #0f1115);
+  --tile: light-dark(#f5f6f9, #161920);
+  --tile2: light-dark(#eef0f5, #1c2028);
+  --card: light-dark(#ffffff, #181b22);
+  --fg: light-dark(#121722, #e4e7ed);
+  --mfg: light-dark(#5b6272, #9ca3b1);
+  --faint: light-dark(#646b7a, #858d9c);
+  --line: light-dark(#e7e9ef, #262a33);
+  --line2: light-dark(#dadde5, #323743);
+  --pri: light-dark(#2453e6, #6a8dff);
+  --pri2: #2453e6;
+  --pri-soft: light-dark(#edf2ff, #17213d);
+  --pri-ink: light-dark(#1d44bf, #b3c6ff);
+  --ok: #13a35b;
+  --bad: #e5484d;
+  --ring: light-dark(rgb(16 24 40 / 0.07), rgb(255 255 255 / 0.07));
+  --sh1: 0 0 0 1px var(--ring), 0 1px 2px rgb(16 24 40 / 0.04);
+  --sh2: 0 0 0 1px var(--ring), 0 12px 32px -12px rgb(16 24 40 / 0.14), 0 2px 6px -2px rgb(16 24 40 / 0.05);
+  --sh-pri:
+    0 0 0 1px color-mix(in oklab, var(--pri2) 80%, black), inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 1px 2px rgb(5 40 110 / 0.24), 0 6px 14px -6px color-mix(in oklab, var(--pri2) 60%, transparent);
+  --r-card: 20px;
+  --r-row: 12px;
+
+  /* Names the components below were written against, mapped onto the Cendekia tokens. */
+  --canvas: var(--page);
+  --surface: var(--tile);
+  --surface-2: var(--tile2);
+  --edge: var(--line);
+  --edge-hi: var(--line2);
+  --text: var(--fg);
+  --text-2: var(--mfg);
+  --text-muted: var(--faint);
+  --accent: var(--pri);
+  --accent-hi: var(--pri-ink);
+  --pos: var(--ok);
+  --neg: var(--bad);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --blume-background: var(--page);
+  --blume-foreground: var(--fg);
+  --blume-muted: var(--tile);
+  --blume-muted-foreground: var(--mfg);
+  --blume-border: var(--line);
+  --blume-accent: var(--pri);
+  --blume-accent-foreground: #ffffff;
+  --blume-code-background: var(--tile);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+::selection {
+  background: var(--pri-soft);
+  color: var(--pri-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-color: var(--line2) transparent;
+}
+
+.pos {
+  color: var(--pos) !important;
+}
+
+.neg {
+  color: var(--neg) !important;
+}
+
+/* ---------- Tiles ---------- */
+.cd-tiles {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 8px;
+}
+.cd-tiles.c2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cd-tiles.c3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .cd-tiles.c2,
+  .cd-tiles.c3 {
+    grid-template-columns: 1fr;
+  }
+}
+.cd-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border-radius: var(--r-card);
+  text-decoration: none !important;
+  color: var(--text) !important;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  transition:
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.cd-tile-i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px;
+  border-radius: var(--r-row);
+  color: var(--pri);
+  background: var(--tile2);
+}
+.cd-tile-t {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+.cd-tile :is(p, span) > p,
+.cd-tile p {
+  margin: 0 !important;
+}
+.cd-tile-d {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.cd-arrow {
+  flex: none;
+  color: var(--text-muted);
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .cd-tile:hover {
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--edge-hi);
+  }
+  .cd-tile:hover .cd-arrow {
+    opacity: 1;
+    transform: none;
+    color: var(--fg);
+  }
+}
+
+/* ---------- Figures ---------- */
+.cd-panel {
+  margin: 24px 0;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.cd-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  font-family: var(--blume-font-body, inherit);
+  font-size: 12px;
+  color: var(--text-2);
+  box-shadow: inset 0 -1px 0 var(--edge);
+}
+.cd-panel-head > span:first-child {
+  color: var(--fg);
+}
+.cd-panel-meta b {
+  font-weight: 500;
+  color: var(--fg);
+}
+.cd-panel-meta .pos,
+.cd-panel-meta .neg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cd-panel-meta .pos::before,
+.cd-panel-meta .neg::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.cd-panel-body {
+  padding: 18px 16px 10px;
+}
+.cd-panel figcaption {
+  padding: 0 16px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ---------- Spec list ---------- */
+.cd-spec {
+  margin: 20px 0;
+  border-top: 1px solid var(--edge);
+}
+.cd-spec > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 190px) 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.cd-spec dt {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--fg);
+}
+.cd-spec dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+@media (max-width: 560px) {
+  .cd-spec > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* ---------- Glossary ---------- */
+.cd-term {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+  scroll-margin-top: 90px;
+}
+.cd-term:first-of-type {
+  margin-top: 24px;
+  border-top: 1px solid var(--edge);
+}
+.cd-term-name {
+  font-weight: 500;
+  color: var(--fg) !important;
+  text-decoration: none !important;
+}
+.cd-term-def {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Spec list ---------- */
+.cd-spec {
+  margin: 20px 0;
+  border-top: 1px solid var(--edge);
+}
+.cd-spec > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 190px) 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.cd-spec dt {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--fg);
+}
+.cd-spec dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+@media (max-width: 560px) {
+  .cd-spec > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* ---------- Glossary ---------- */
+.cd-term {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+  scroll-margin-top: 90px;
+}
+.cd-term:first-of-type {
+  margin-top: 24px;
+  border-top: 1px solid var(--edge);
+}
+.cd-term-name {
+  font-weight: 500;
+  color: var(--fg) !important;
+  text-decoration: none !important;
+}
+.cd-term-def {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cd-term:target .cd-term-name {
+  color: var(--accent-hi) !important;
+}
+@media (max-width: 560px) {
+  .cd-term {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* ---------- Footer ---------- */
+footer:has(.cd-foot) {
+  background: var(--canvas) !important;
+  border-top: 1px solid var(--edge) !important;
+}
+
+/* Headings are white; body copy stays a touch dimmer for long reading. */
+#blume-content :is(h1, h2, h3, h4) {
+  color: var(--fg);
+}
+
+/* =====================================================================================================================
+ * Layout on Blume: a search field in the header, quiet section labels in the sidebar, larger reading type, and an
+ * "On this page" rail with a blue marker on the active section.
+ * ================================================================================================================== */
+
+/* ---------- Header ---------- */
+[data-blume-header] {
+  height: 60px;
+  border-bottom: 1px solid var(--edge);
+  background: color-mix(in oklab, var(--page) 86%, transparent) !important;
+}
+/* The brand: the blue toga mark and the "cendekia" wordmark, as on the landing, then "Panduan". */
+[data-blume-header] > div:first-child a[href="/"] {
+  gap: 8px;
+}
+[data-blume-header] > div:first-child a[href="/"] > span[aria-hidden] svg {
+  width: auto;
+  height: 22px;
+  color: var(--pri2);
+}
+[data-blume-header] > div:first-child a[href="/"] > span:not([aria-hidden]) {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--fg);
+}
+[data-blume-header] > div:first-child a[href="/"] > span:not([aria-hidden])::after {
+  content: "Panduan";
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line2);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--mfg);
+}
+@media (min-width: 1024px) {
+  [data-blume-header] {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+  [data-blume-header] > nav[aria-label="Sections"] {
+    grid-column: 2;
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--tile);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fg) 6%, transparent);
+    backdrop-filter: blur(60px);
+    -webkit-backdrop-filter: blur(60px);
+  }
+  [data-blume-header] > div:last-child {
+    grid-column: 3;
+    justify-self: end;
+    gap: 14px;
+  }
+}
+[data-blume-header] > nav[aria-label="Sections"] a {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--text);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+[data-blume-header] > nav[aria-label="Sections"] a:hover {
+  background: transparent;
+  color: var(--fg);
+}
+[data-blume-header] > nav[aria-label="Sections"] a[aria-current="page"] {
+  background: color-mix(in oklab, var(--fg) 8%, transparent);
+  color: var(--fg);
+}
+:root[data-docs-version="v1"] [data-blume-header] > nav[aria-label="Sections"] {
+  display: none !important;
+}
+/* The search trigger as a field: an icon, the placeholder and its shortcut. */
+[data-blume-header] blume-search {
+  display: contents;
+}
+[data-blume-header] [data-blume-search-open] {
+  order: -1;
+  height: 36px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 8px 0 11px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--edge-hi);
+  background: var(--surface);
+}
+@media (min-width: 768px) {
+  [data-blume-header] [data-blume-search-open] {
+    width: 216px;
+  }
+  [data-blume-header] [data-blume-search-open]::before {
+    order: 2;
+    flex: 1;
+    content: "Cari panduan…";
+    white-space: nowrap;
+    text-align: left;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  /* Blume's tooltip owns ::after (absolute and hidden); this takes it over for the shortcut, as the field shows it. */
+  [data-blume-header] [data-blume-search-open]::after {
+    position: static !important;
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    order: 3;
+    content: "/" !important;
+    background: transparent !important;
+    min-width: 22px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--edge-hi);
+    font: 500 11px/1.3 var(--blume-font-body, inherit);
+    text-align: center;
+    color: var(--text-muted);
+  }
+}
+@media (min-width: 1280px) {
+  [data-blume-header] [data-blume-search-open] {
+    width: 240px;
+  }
+}
+[data-blume-header] [data-blume-search-open]:hover {
+  background: var(--surface-2);
+}
+/* The header CTA: the one blue button, matching the landing's primary button. */
+[data-blume-header] a[data-blume-cta],
+[data-blume-header] a[href^="https://login.cendekia.app"] {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--pri2);
+  box-shadow: var(--sh-pri);
+  transition:
+    transform 0.25s var(--ease),
+    background-color 0.25s var(--ease);
+}
+@media (hover: hover) {
+  [data-blume-header] a[data-blume-cta]:hover,
+  [data-blume-header] a[href^="https://login.cendekia.app"]:hover {
+    transform: translateY(-1px);
+    background: color-mix(in oklab, var(--pri2) 90%, black);
+  }
+}
+[data-blume-header] a[href^="https://login.cendekia.app"] svg {
+  display: none;
+}
+
+/* ---------- Sidebar ---------- */
+[data-blume-nav-tree] .blume-nav-heading,
+[data-blume-nav-tree] .blume-nav-heading a {
+  font-family: var(--blume-font-body, inherit);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+[data-blume-nav-tree] .blume-nav-heading {
+  margin-bottom: 8px;
+  padding-left: 10px;
+}
+[data-blume-nav-tree] .blume-nav-link {
+  border-radius: 8px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+[data-blume-nav-tree] .blume-nav-link svg {
+  opacity: 0.75;
+}
+[data-blume-nav-tree] .blume-nav-link:hover {
+  color: var(--fg);
+}
+[data-blume-nav-tree] .blume-nav-link[aria-current="page"] {
+  background: var(--surface-2);
+  color: var(--fg);
+}
+
+/* ---------- Reading ---------- */
+#blume-content article.prose {
+  font-size: 16px;
+  line-height: 1.75;
+}
+#blume-content article.prose h1 {
+  font-size: 38px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+#blume-content article.prose h1 + p.text-lg {
+  margin-top: 14px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+#blume-content article.prose h2 {
+  margin-top: 2.2em;
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+#blume-content article.prose h3 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+#blume-content article.prose strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+#blume-content article.prose a:not([class]) {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--fg) 28%, transparent);
+  text-underline-offset: 4px;
+}
+#blume-content article.prose a:not([class]):hover {
+  text-decoration-color: var(--fg);
+}
+#blume-content nav[aria-label="Breadcrumb"] {
+  font-family: var(--blume-font-body, inherit);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* ---------- Screenshots of the app ---------- */
+.cd-shot {
+  margin: 26px 0 30px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
+.cd-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-card);
+  border: 1px solid var(--edge-hi);
+  background: var(--tile);
+}
+.cd-shot.narrow img {
+  max-width: 400px;
+  margin: 0 auto;
+}
+.cd-shot figcaption {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------- On this page ---------- */
+[data-blume-toc] > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: var(--blume-font-body, inherit);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+[data-blume-toc] > p:first-child::before {
+  content: "";
+  width: 12px;
+  height: 9px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 12px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 50% / 9px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 12px 1.5px no-repeat;
+  opacity: 0.7;
+}
+/* The rail: Axiom-style continuous stepped SVG hairline down the left, lit red where you are. */
+[data-blume-toc] blume-toc ul {
+  position: relative;
+  border-inline-start: 0 !important;
+}
+[data-blume-toc] blume-toc li {
+  padding-inline-start: 0 !important;
+}
+[data-blume-toc] blume-toc li a {
+  position: relative;
+  padding: 5px 0 5px 18px;
+  border-left: 0 !important;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+  transition: color 0.2s ease;
+}
+[data-blume-toc] blume-toc li[data-depth="3"] a {
+  padding-left: 30px;
+}
+[data-blume-toc] blume-toc li[data-depth="4"] a {
+  padding-left: 42px;
+}
+[data-blume-toc] blume-toc li a:hover {
+  color: var(--fg);
+}
+[data-blume-toc] blume-toc li a[aria-current="location"] {
+  border-left: 0 !important;
+  font-weight: 500;
+  color: var(--fg);
+}
+.cd-rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.cd-rail path {
+  fill: none;
+  stroke-width: 1px;
+  stroke-linejoin: miter;
+}
+.cd-rail-base {
+  stroke: color-mix(in oklab, var(--fg) 16%, transparent);
+}
+.cd-rail-lit {
+  stroke: var(--accent-hi);
+  stroke-width: 2px;
+  transition: opacity 0.2s ease;
+}
+.cd-rail rect {
+  transition:
+    transform 0.35s var(--ease),
+    height 0.35s var(--ease);
+}
+[data-blume-toc] [data-blume-page-actions] {
+  border-color: var(--edge) !important;
+}
+
+/* Compact A-Z letter grid for Glossary "On this page" */
+[data-blume-toc] blume-toc ul.cd-toc-az {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+[data-blume-toc] blume-toc ul.cd-toc-az li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  font-family: var(--blume-font-body, inherit);
+  font-size: 12px;
+  color: var(--text-2);
+  text-align: center;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+[data-blume-toc] blume-toc ul.cd-toc-az li a:hover {
+  color: var(--fg);
+  border-color: var(--edge-hi);
+  background: var(--surface-2);
+}
+[data-blume-toc] blume-toc ul.cd-toc-az li a[aria-current="location"] {
+  color: var(--fg);
+  border-color: var(--accent);
+  background: var(--pri-soft);
+}
+
+/* ---------- Was this helpful? (right rail, below Connect to MCP) ---------- */
+[data-blume-toc] [data-blume-page-feedback] {
+  margin-top: 14px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid var(--edge) !important;
+}
+[data-blume-toc] [data-blume-page-feedback] > div {
+  flex-direction: column;
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+[data-blume-toc] [data-blume-page-feedback] p {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+[data-blume-page-feedback] {
+  border-color: var(--edge) !important;
+}
+[data-blume-page-feedback] button {
+  border-radius: 999px;
+}
+
+/* Two screenshots side by side. */
+.cd-tiles > .cd-shot {
+  margin: 0;
+}
+.cd-tiles:has(> .cd-shot) {
+  align-items: start;
+  margin: 26px 0 30px;
+}
+.cd-tiles > .cd-shot.narrow img {
+  max-width: 100%;
+}
+
+/* ---------- Search modal ---------- */
+[data-blume-search-dialog] {
+  width: min(36rem, 92vw) !important;
+  height: min(420px, 82dvh) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--edge-hi) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: var(--text) !important;
+}
+[data-blume-search-dialog]:has([data-blume-search-preview]:not(:empty)) {
+  width: min(52rem, 94vw) !important;
+}
+[data-blume-search-dialog]::backdrop {
+  background: color-mix(in oklab, var(--page) 72%, transparent) !important;
+  backdrop-filter: blur(6px) !important;
+}
+[data-blume-search-dialog] > div:first-child {
+  border-bottom: 1px solid var(--edge) !important;
+  padding: 12px 16px !important;
+}
+[data-blume-search-input] {
+  font-size: 14px !important;
+  color: var(--text) !important;
+  caret-color: var(--accent) !important;
+}
+[data-blume-search-input]::placeholder {
+  color: var(--text-muted) !important;
+}
+[data-blume-search-dialog] kbd {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--edge-hi) !important;
+  box-shadow: none !important;
+  border-radius: 5px !important;
+  font-family: var(--blume-font-body, inherit) !important;
+  font-size: 11px !important;
+  color: var(--text-muted) !important;
+  padding: 2px 6px !important;
+}
+[data-blume-search-results] {
+  padding: 8px !important;
+}
+[data-blume-search-results] [role="option"] {
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  transition: background 0.12s ease, border-color 0.12s ease !important;
+}
+[data-blume-search-results] [role="option"][aria-selected="true"],
+[data-blume-search-results] [role="option"]:hover {
+  background: var(--surface-2) !important;
+  border-color: var(--edge) !important;
+}
+[data-blume-search-preview] {
+  background: color-mix(in oklab, var(--fg) 1.5%, transparent) !important;
+}
+[data-blume-search-dialog] > div:last-child {
+  border-top: 1px solid var(--edge) !important;
+  background: var(--canvas) !important;
+  padding: 8px 14px !important;
+  color: var(--text-muted) !important;
+  font-size: 11.5px !important;
+}
+
+/* Collapse empty search preview pane so the modal has no blank right half before a hit is selected. */
+[data-blume-search-grid]:has([data-blume-search-preview]:empty) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+[data-blume-search-grid]:has([data-blume-search-preview]:empty) > div:first-child {
+  border-inline-end: 0 !important;
+}
+[data-blume-search-preview]:empty {
+  display: none !important;
+}
+
