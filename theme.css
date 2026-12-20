@@ -378,7 +378,7 @@ footer:has(.cd-foot) {
   border-bottom: 1px solid var(--edge);
   background: color-mix(in oklab, var(--page) 86%, transparent) !important;
 }
-/* The brand: the blue toga mark and the "cendekia" wordmark, as on the landing, then "Panduan". */
+/* The brand: the blue toga mark and the "cendekia" wordmark, as on the landing, then "Dokumentasi". */
 [data-blume-header] > div:first-child a[href="/"] {
   gap: 8px;
 }
@@ -395,7 +395,7 @@ footer:has(.cd-foot) {
   color: var(--fg);
 }
 [data-blume-header] > div:first-child a[href="/"] > span:not([aria-hidden])::after {
-  content: "Panduan";
+  content: "Dokumentasi";
   margin-left: 12px;
   padding-left: 12px;
   border-left: 1px solid var(--line2);
@@ -471,7 +471,7 @@ footer:has(.cd-foot) {
   [data-blume-header] [data-blume-search-open]::before {
     order: 2;
     flex: 1;
-    content: "Cari panduan…";
+    content: "Cari dokumentasi…";
     white-space: nowrap;
     text-align: left;
     font-size: 13.5px;

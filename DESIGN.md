@@ -51,7 +51,7 @@ Status colours (`--ok #13a35b`, `--bad #e5484d`) always come with words.
 ## 4. Layout
 
 - Blume's three columns on desktop: sidebar, article, "On this page" with the page feedback below it.
-- Header: the toga mark and "cendekia" wordmark, then "Panduan"; search; theme toggle; a link to the landing site and
+- Header: the toga mark and "cendekia" wordmark, then "Dokumentasi"; search; theme toggle; a link to the landing site and
   **Masuk**, the one blue button.
 - Sidebar groups are folders with a `meta.ts` (title, order, page order).
 

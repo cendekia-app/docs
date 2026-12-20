@@ -16,9 +16,9 @@ const webAnalyticsToken = process.env.CF_WEB_ANALYTICS_TOKEN;
 const feedbackBridge = `addEventListener("blume:track",function(e){var d=e.detail||{};if(d.event!=="feedback"&&d.event!=="feedback_comment")return;var p=d.props||{};var body=JSON.stringify({event:d.event,helpful:p.helpful,path:p.path,comment:p.comment});try{if(!navigator.sendBeacon("/feedback",new Blob([body],{type:"application/json"})))throw 0}catch(_){fetch("/feedback",{method:"POST",headers:{"content-type":"application/json"},body:body,keepalive:true})}});`;
 
 export default defineConfig({
-  title: "Panduan Cendekia",
+  title: "Dokumentasi Cendekia",
   description:
-    "Panduan memakai Cendekia, platform administrasi sekolah: tabungan murid, data induk, peran, dan modul lainnya.",
+    "Dokumentasi Cendekia, platform administrasi sekolah: tabungan murid, data induk, peran, dan modul lainnya.",
   logo: { image: "/brand/cendekia-mark.svg", text: "cendekia" },
 
   content: { root: "content" },
@@ -45,8 +45,9 @@ export default defineConfig({
   },
 
   navigation: {
-    // Role first: each role's group holds every guide that role follows, in the order of its day. A guide used by
-    // several roles is one page listed under each of them. The topic groups below list every page once.
+    // Role first, then module: each role's group holds every guide that role follows, by module (Modul Utama is the
+    // core every school has; Tabungan Siswa is the savings module), in the order of its day. A guide used by several
+    // roles is one page listed under each of them. The topic groups below list every page once.
     sidebar: {
       display: "group",
       items: [
@@ -59,85 +60,145 @@ export default defineConfig({
           label: "Bendahara",
           root: "/peran/bendahara",
           items: [
-            "/alur/satu-hari-tabungan",
-            "/tabungan/kas/serah-terima",
-            "/tabungan/kas/tutup-kas",
-            "/tabungan/setoran/meja",
-            "/tabungan/uang-keluar/penarikan",
-            "/tabungan/uang-keluar/potongan",
-            "/tabungan/uang-keluar/keperluan",
-            "/tabungan/uang-keluar/pencairan",
-            "/tabungan/rekening-kartu/rekening",
-            "/tabungan/rekening-kartu/kartu",
-            "/tabungan/pengawasan/laporan",
-            "/tabungan/pengawasan/rekonsiliasi",
+            {
+              label: "Tabungan Siswa",
+              items: [
+                "/alur/satu-hari-tabungan",
+                "/tabungan/kas/serah-terima",
+                "/tabungan/kas/tutup-kas",
+                "/tabungan/setoran/meja",
+                "/tabungan/uang-keluar/penarikan",
+                "/tabungan/uang-keluar/potongan",
+                "/tabungan/uang-keluar/keperluan",
+                "/tabungan/uang-keluar/pencairan",
+                "/tabungan/rekening-kartu/rekening",
+                "/tabungan/rekening-kartu/kartu",
+                "/tabungan/pengawasan/laporan",
+                "/tabungan/pengawasan/rekonsiliasi",
+              ],
+            },
           ],
         },
         {
           label: "Teller",
           root: "/peran/teller",
           items: [
-            "/alur/satu-hari-tabungan",
-            "/tabungan/setoran/meja",
-            "/tabungan/uang-keluar/penarikan",
-            "/tabungan/uang-keluar/potongan",
-            "/tabungan/kas/serah-terima",
-            "/tabungan/setoran/koreksi",
+            {
+              label: "Tabungan Siswa",
+              items: [
+                "/alur/satu-hari-tabungan",
+                "/tabungan/setoran/meja",
+                "/tabungan/uang-keluar/penarikan",
+                "/tabungan/uang-keluar/potongan",
+                "/tabungan/kas/serah-terima",
+                "/tabungan/setoran/koreksi",
+              ],
+            },
           ],
         },
         {
           label: "Wali kelas",
           root: "/peran/wali-kelas",
           items: [
-            "/alur/satu-hari-tabungan",
-            "/tabungan/setoran/kelas",
-            "/tabungan/kas/serah-terima",
-            "/tabungan/setoran/koreksi",
-            "/tabungan/pengawasan/laporan",
+            {
+              label: "Tabungan Siswa",
+              items: [
+                "/alur/satu-hari-tabungan",
+                "/tabungan/setoran/kelas",
+                "/tabungan/kas/serah-terima",
+                "/tabungan/setoran/koreksi",
+                "/tabungan/pengawasan/laporan",
+              ],
+            },
           ],
         },
         {
           label: "Kepala sekolah",
           root: "/peran/kepala-sekolah",
           items: [
-            "/mulai/kotak-tugas",
-            "/tabungan/setoran/koreksi",
-            "/tabungan/uang-keluar/keperluan",
-            "/tabungan/uang-keluar/pencairan",
-            "/administrasi/aturan-sekolah",
-            "/tabungan/pengawasan/laporan",
-            "/tabungan/pengawasan/rekonsiliasi",
-            "/administrasi/pengguna",
-            "/administrasi/log-aktivitas",
-            "/administrasi/akses-dukungan",
+            {
+              label: "Tabungan Siswa",
+              items: [
+                "/tabungan/setoran/koreksi",
+                "/tabungan/uang-keluar/keperluan",
+                "/tabungan/uang-keluar/pencairan",
+                "/tabungan/pengawasan/laporan",
+                "/tabungan/pengawasan/rekonsiliasi",
+              ],
+            },
+            {
+              label: "Modul Utama",
+              items: [
+                "/mulai/kotak-tugas",
+                "/administrasi/aturan-sekolah",
+                "/administrasi/pengguna",
+                "/administrasi/log-aktivitas",
+                "/administrasi/akses-dukungan",
+              ],
+            },
           ],
         },
         {
           label: "Operator",
           root: "/peran/operator",
           items: [
-            "/mulai/persiapan-sekolah",
-            "/data-induk/rombel",
-            "/data-induk/impor",
-            "/data-induk/murid-dan-wali",
-            "/data-induk/kelengkapan",
-            "/administrasi/pengguna",
-            "/administrasi/aturan-sekolah",
-            "/tabungan/uang-keluar/keperluan",
-            "/tabungan/rekening-kartu/kartu",
-            "/administrasi/penomoran",
-            "/administrasi/modul-langganan",
+            {
+              label: "Modul Utama",
+              items: [
+                "/mulai/persiapan-sekolah",
+                "/data-induk/rombel",
+                "/data-induk/impor",
+                "/data-induk/murid-dan-wali",
+                "/data-induk/kelengkapan",
+                "/administrasi/pengguna",
+                "/administrasi/aturan-sekolah",
+                "/administrasi/penomoran",
+                "/administrasi/modul-langganan",
+              ],
+            },
+            {
+              label: "Tabungan Siswa",
+              items: [
+                "/tabungan/uang-keluar/keperluan",
+                "/tabungan/rekening-kartu/kartu",
+              ],
+            },
           ],
         },
         {
           label: "Pengurus yayasan",
           root: "/peran/yayasan",
-          items: ["/tabungan/pengawasan/laporan", "/tabungan/pengawasan/rekonsiliasi", "/administrasi/log-aktivitas"],
+          items: [
+            {
+              label: "Tabungan Siswa",
+              items: [
+                "/tabungan/pengawasan/laporan",
+                "/tabungan/pengawasan/rekonsiliasi",
+              ],
+            },
+            {
+              label: "Modul Utama",
+              items: [
+                "/administrasi/log-aktivitas",
+              ],
+            },
+          ],
         },
         {
           label: "Wali murid",
           root: "/peran/wali-murid",
-          items: ["/alur/murid-baru", "/alur/penarikan", "/alur/kegiatan-kelas", "/alur/akhir-tahun", "/bantuan/tanya-jawab"],
+          items: [
+            {
+              label: "Tabungan Siswa",
+              items: [
+                "/alur/murid-baru",
+                "/alur/penarikan",
+                "/alur/kegiatan-kelas",
+                "/alur/akhir-tahun",
+                "/bantuan/tanya-jawab",
+              ],
+            },
+          ],
         },
         {
           label: "Alur lengkap",
@@ -208,7 +269,7 @@ export default defineConfig({
     },
     mcp: {
       enabled: true,
-      name: "Panduan Cendekia",
+      name: "Dokumentasi Cendekia",
       instructions:
         "Search the Cendekia docs before answering questions about the app. Quote the page you used. The docs describe a product that handles students' money: never invent fees, limits or rules; if a page does not say it, say you do not know.",
     },

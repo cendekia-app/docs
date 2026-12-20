@@ -102,9 +102,9 @@ const CLIENT_UI = `
   }
 
   function sync() {
-    var suffix = " - Panduan Cendekia";
+    var suffix = " - Dokumentasi Cendekia";
     if (document.title.endsWith(suffix)) {
-      document.title = document.title.slice(0, -suffix.length) + " | Panduan Cendekia";
+      document.title = document.title.slice(0, -suffix.length) + " | Dokumentasi Cendekia";
     }
     var p = location.pathname;
     document.documentElement.dataset.docsVersion = p === "/v2" || p.startsWith("/v2/") ? "v2" : "v1";
@@ -153,9 +153,9 @@ const rewriteTitleSeparator = async (rootDir: string): Promise<void> => {
       if (!entry.name.endsWith(".html")) return;
       const html = await readFile(fullPath, "utf8");
       const next = html
-        .replace(/<title>([^<]*) - Panduan Cendekia<\/title>/g, "<title>$1 | Panduan Cendekia</title>")
-        .replace(/content="([^"]*) - Panduan Cendekia"([^>]*?(?:og:title|twitter:title|og:image:alt|twitter:image:alt))/g, 'content="$1 | Panduan Cendekia"$2')
-        .replace(/((?:og:title|twitter:title|og:image:alt|twitter:image:alt)"[^>]*?content=")([^"]*) - Panduan Cendekia"/g, '$1$2 | Panduan Cendekia"');
+        .replace(/<title>([^<]*) - Dokumentasi Cendekia<\/title>/g, "<title>$1 | Dokumentasi Cendekia</title>")
+        .replace(/content="([^"]*) - Dokumentasi Cendekia"([^>]*?(?:og:title|twitter:title|og:image:alt|twitter:image:alt))/g, 'content="$1 | Dokumentasi Cendekia"$2')
+        .replace(/((?:og:title|twitter:title|og:image:alt|twitter:image:alt)"[^>]*?content=")([^"]*) - Dokumentasi Cendekia"/g, '$1$2 | Dokumentasi Cendekia"');
       if (next !== html) {
         await writeFile(fullPath, next, "utf8");
       }

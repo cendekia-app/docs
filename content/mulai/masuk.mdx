@@ -1,43 +1,75 @@
 ---
 title: Masuk ke Cendekia
-description: Cara masuk ke Cendekia untuk pertama kali lewat undangan, tanpa kata sandi.
-icon: log-in
+description: Cara masuk dengan email dan kata sandi atau akun Google, langkah keamanan tambahan, dan cara mengatur ulang kata sandi.
+icon: key
 ---
 
-Cendekia dibuka di peramban, di [`login.cendekia.app`](https://login.cendekia.app/). Tidak ada kata sandi: staf masuk
-dengan akun Google atau dengan kode sekali pakai yang dikirim ke email.
+Pakai akun yang dibuatkan sekolah atau yayasan Anda. Staf tidak mendaftar sendiri: operator sekolah yang membuat
+akun dan memberi peran. Cendekia dibuka di peramban, di [`login.cendekia.app`](https://login.cendekia.app/).
 
-## Undangan
+<Spec
+  brief
+  rows={[
+    ["Siapa", "Semua staf sekolah dan yayasan"],
+    ["Perlu ada", "Akun dari operator sekolah, dan email yang dipakai untuk akun itu"],
+    ["Hasilnya", "Anda masuk dan melihat menu sesuai peran Anda"],
+  ]}
+/>
 
-Staf tidak mendaftar sendiri. Operator atau kepala sekolah mengundang staf dari data pegawai, dengan satu email dan
-satu atau beberapa peran. Undangan dikirim ke email itu dan berlaku 7 hari.
+<Shot id="sign-in" alt="Halaman Masuk ke Cendekia: tombol Masuk dengan Google, kolom email dan kata sandi, tautan Lupa kata sandi, dan tombol Masuk." />
 
 <Steps>
-  <Step title="Buka tautan undangan">
-    Halaman undangan menulis "Anda diundang ke … sebagai …" beserta batas waktunya.
-  </Step>
   <Step title="Pilih cara masuk">
-    Pilih **Lanjutkan dengan Google**, atau **Kirim kode ke email** lalu ketik kodenya.
+    Tekan **Masuk dengan Google** bila akun Anda memakai Google. Atau ketik email dan kata sandi, lalu tekan **Masuk**.
   </Step>
-  <Step title="Lindungi akun">
-    Bendahara dan operator wajib memasang langkah kedua dengan aplikasi autentikator. Simpan kode cadangannya di tempat
-    yang aman.
+  <Step title="Selesaikan verifikasi bila diminta">
+    Akun yang memegang uang atau persetujuan meminta satu langkah lagi. Lihat [verifikasi dua langkah](#verifikasi-dua-langkah).
+  </Step>
+  <Step title="Pilih sekolah bila Anda bertugas di beberapa sekolah">
+    Pilihan ini bisa diganti kapan saja dari bilah atas.
   </Step>
 </Steps>
 
-Email yang dipakai untuk masuk harus sama dengan email di undangan. Satu akun bisa punya beberapa peran sekaligus,
-misalnya wali kelas yang juga teller.
+## Verifikasi dua langkah
+
+Untuk melindungi uang dan data murid, akun bendahara dan operator perlu satu langkah lagi setelah kata sandi. Pilih
+salah satu:
+
+- **Aplikasi autentikator:** buka aplikasinya, lalu ketik 6 digit untuk Cendekia.
+- **Kode lewat email:** Cendekia mengirim 6 digit ke email Anda. Kodenya berlaku 10 menit.
+- **Kode cadangan:** ketik salah satu kode cadangan yang Anda simpan saat menyalakan verifikasi.
+
+Saat Anda masuk dari perangkat baru, Cendekia juga bisa meminta kode yang dikirim ke email untuk memastikan itu memang
+Anda.
+
+## Lupa kata sandi
+
+<Steps>
+  <Step title="Tekan Lupa kata sandi?">
+    Ketik email akun Anda, lalu tekan **Kirim kode**.
+  </Step>
+  <Step title="Ketik kode dari email">
+    Kodenya 6 digit. Kalau tidak ada di kotak masuk, cek folder spam, atau tunggu lalu tekan **Kirim ulang kode**.
+  </Step>
+  <Step title="Buat kata sandi baru">
+    Kata sandi minimal 8 karakter, berisi huruf dan angka, huruf besar dan kecil, dan tidak memuat nama dari email Anda.
+    Centang **Keluarkan dari perangkat lain** bila kata sandi lama mungkin diketahui orang lain.
+  </Step>
+</Steps>
+
+Kalau Anda masuk dengan Google, kata sandi Anda diatur di akun Google, bukan di Cendekia.
 
 ## Situasi yang sering terjadi
 
-| Situasi | Yang tampil | Yang perlu dilakukan |
-| --- | --- | --- |
-| Tautan sudah lewat 7 hari | "Tautan undangan ini sudah tidak berlaku" | Minta operator mengirim ulang undangan |
-| Undangan dikirim ulang | Tautan lama berhenti bekerja | Pakai tautan di email terbaru |
-| Masuk dengan email lain | "Akun Google atau email yang Anda pakai berbeda dengan email undangan" | Masuk dengan email undangan |
-| Akun dinonaktifkan | Cendekia mengeluarkan Anda dan memberi tahu sebabnya | Hubungi operator atau kepala sekolah |
-| Ganti email | Operator mengatur ulang akses masuk ke email baru | Terima undangan baru di email itu |
+| Situasi | Yang bisa dilakukan |
+| --- | --- |
+| Kata sandi salah | Periksa apakah Caps Lock menyala. Cendekia memberi tahu bila Caps Lock aktif |
+| Belum punya akun | Minta operator sekolah membuatkan akun dengan email Anda |
+| Lama tidak dipakai | Sesi berakhir setelah 12 jam tanpa aktivitas. Masuk lagi untuk melanjutkan |
+| Akun dinonaktifkan | Hubungi operator atau kepala sekolah |
+| Ganti email | Minta operator mengubah email akun Anda |
 
 :::note
-Akun yang dinonaktifkan tidak dihapus. Riwayat dan perannya tetap tersimpan, dan akun bisa diaktifkan lagi.
+Satu akun bisa punya beberapa peran sekaligus, misalnya wali kelas yang juga teller. Akun yang dinonaktifkan tidak
+dihapus: riwayat dan perannya tetap tersimpan, dan akun bisa diaktifkan lagi.
 :::
