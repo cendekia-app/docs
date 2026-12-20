@@ -25,7 +25,8 @@ npm run dev      # http://localhost:4321
 content/            guides: MDX pages and a meta.ts per folder (title and order)
 components/         MDX components, all static .astro files
 public/brand/       the Cendekia toga mark (currentColor SVG)
-public/screens/     screenshots of the app, WebP, at most 1600 px wide (none yet)
+public/screens/     screenshots of the app, light and dark WebP, made by tools/screens
+tools/screens/      screenshot list and capture script
 server/             the /feedback endpoint and the Astro integration that mounts it
 migrations/         D1 schema of the feedback table
 components.ts       registers the components, so pages use them without an import
@@ -38,12 +39,28 @@ theme.css           tokens and component styles (see DESIGN.md)
 
 Add an `.mdx` file under `content/` with `title`, `description` and a Lucide `icon` in its frontmatter, and list it in
 the folder's `meta.ts`. Blume's built-ins (`<Steps>`, `<Tabs>`, `:::note`, `:::warning` and the rest) and the components
-in `components.ts` (`<Shot>`, `<Tiles>`, `<Tile>`, `<Spec>`, `<Term>`) need no import. Style rules are in
-[DESIGN.md](DESIGN.md).
+in `components.ts` (`<Shot>`, `<Tiles>`, `<Tile>`, `<Spec>`, `<Term>`) need no import. Which kind of page to write,
+where it goes and how to word it is in [WRITING.md](WRITING.md); the look is in [DESIGN.md](DESIGN.md).
 
 Pages are written in Bahasa Indonesia for school staff and parents: say what the reader will see and do, explain a term
 the first time it appears, and name buttons and pages exactly as the app shows them. Product facts come from the
 platform and its specs; a value that is not known is left out, not guessed. Prices stay on the landing site.
+
+## Screenshots
+
+Every screenshot is listed in `tools/screens/screens.json`: which person is signed in, which page opens, what to click,
+and which part of the page to keep. `npm run screens` opens the app, takes each one in light and dark, and writes
+`public/screens/<id>.webp` and `<id>-dark.webp`. A page shows one with `<Shot id="<id>" alt="..." />`, which switches
+to the dark image with the theme.
+
+```sh
+npx playwright install chromium
+npm run screens -- --base http://127.0.0.1:4173/          # all
+npm run screens -- --base http://127.0.0.1:4173/ --only tasks,ledger
+```
+
+The app has to run with its sample data at `--base`. When a label or page moves in a release, the script names the
+screenshots it could not take and exits with an error.
 
 ## Feedback
 
