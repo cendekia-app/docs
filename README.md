@@ -74,7 +74,13 @@ The site publishes `llms.txt`, `llms-full.txt`, a Markdown copy of every page an
 
 ## Deploy
 
-A Cloudflare Worker serves the site. The **deploy** workflow deploys `main` with `wrangler deploy` after applying D1
-migrations, and uploads each pull request as a preview version. It needs the `CLOUDFLARE_API_TOKEN` secret and the
-`CLOUDFLARE_ACCOUNT_ID` variable. Before the first deploy, create the D1 database and put its id in `wrangler.jsonc`
-(the id there is all zeros), and set the final docs host in `blume.config.ts` (`site`).
+A Cloudflare Worker serves the site at <https://docs.cendekia.app>, a Custom Domain on the `cendekia.app` zone. The
+**deploy** workflow deploys `main` with `wrangler deploy` and uploads each pull request as a preview version with its
+own URL. Before the build it finds the `cendekia-docs-feedback` D1 database, creates it on the first deploy, and writes
+its id into `wrangler.jsonc` (the committed id is a placeholder); then it applies the D1 migrations.
+
+It needs, in the repository settings:
+
+- `CLOUDFLARE_API_TOKEN` secret: an account API token with Workers Scripts Edit, D1 Edit and Account Settings Read on
+  the account, and Workers Routes Edit on the `cendekia.app` zone.
+- `CLOUDFLARE_ACCOUNT_ID` variable: the account that holds the `cendekia.app` zone.

@@ -6,10 +6,14 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // docs.cendekia.app is a Custom Domain: Cloudflare creates its DNS record and certificate on deploy. The cendekia.app
+  // zone has to be in the same Cloudflare account as the Worker.
+  "routes": [{ "pattern": "docs.cendekia.app", "custom_domain": true }],
   "d1_databases": [
     {
       "binding": "FEEDBACK",
       "database_name": "cendekia-docs-feedback",
+      // Placeholder: the deploy workflow finds (or creates) the database by name and writes its id here before the build.
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }

@@ -1,6 +1,7 @@
 # Deploys the docs Worker to Cloudflare: main goes live, a pull request uploads a preview version with its own URL.
 # Needs the CLOUDFLARE_API_TOKEN secret (Workers Scripts edit, D1 edit, Account settings read, and Workers Routes edit
-# on the zone that serves the docs) and the CLOUDFLARE_ACCOUNT_ID variable. CF_WEB_ANALYTICS_TOKEN is an optional variable.
+# on the cendekia.app zone, for the docs.cendekia.app Custom Domain) and the CLOUDFLARE_ACCOUNT_ID variable.
+# CF_WEB_ANALYTICS_TOKEN is an optional variable. The feedback D1 database is created on the first deploy.
 name: deploy
 
 on:
@@ -44,6 +45,9 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
           fi
       - run: npm ci
+      # The build copies wrangler.jsonc into the deploy config, so the database id goes in first.
+      - if: steps.token.outputs.ready == 'true'
+        run: node tools/deploy/feedback-db.mjs
       - run: npm run build
       # Migrations are idempotent: wrangler applies only the ones the database has not recorded.
       - if: steps.token.outputs.ready == 'true' && github.event_name == 'push'
