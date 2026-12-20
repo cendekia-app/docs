@@ -1,0 +1,54 @@
+---
+title: Wali mengambil tabungan anak
+sidebar:
+  label: Wali mengambil tabungan
+description: Apa yang terjadi saat wali datang ke sekolah untuk mengambil sebagian tabungan anaknya.
+icon: hand-coins
+---
+
+Uang tabungan hanya bisa diambil di meja tabungan sekolah, dan saldo baru berkurang setelah wali sendiri mengetik PIN
+wali. Dengan begitu, tidak ada uang yang keluar tanpa sepengetahuan wali.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa saja", "Wali murid, teller atau bendahara, dan satu petugas lain di meja"],
+    ["Perlu ada", "Wali sudah punya PIN wali, dan sekolah mengizinkan penarikan"],
+    ["Lama", "Beberapa menit di meja tabungan"],
+  ]}
+/>
+
+<Steps>
+  <Step title="Wali datang ke meja tabungan">
+    Wali menyebut nama anak dan jumlah yang ingin diambil.
+  </Step>
+  <Step title="Petugas mencatat penarikan">
+    Teller atau bendahara memilih murid dan mengisi jumlahnya. Permintaan ini berlaku sampai akhir hari. Lihat
+    [penarikan](/tabungan/uang-keluar/penarikan).
+  </Step>
+  <Step title="Petugas lain menyerahkan perangkat kepada wali">
+    Layar menunjukkan nama murid, untuk apa uangnya, jumlah, dan saldo setelahnya. Wali memeriksanya dulu.
+  </Step>
+  <Step title="Wali mengetik PIN wali">
+    Angka PIN disamarkan dan petugas tidak melihatnya. Kalau wali berubah pikiran, wali bisa menekan **Wali menolak**.
+  </Step>
+  <Step title="Petugas menyerahkan uang dan kuitansi">
+    Saldo berkurang, uang dibayarkan dari kas petugas, dan kuitansi bernomor bisa dicetak.
+  </Step>
+</Steps>
+
+<Tiles cols={2}>
+  <Shot id="pin-review" alt="Minta persetujuan wali: murid, keperluan, jumlah, saldo setelahnya, dan nama wali sebelum perangkat diserahkan." narrow />
+  <Shot id="pin-entry" alt="Layar PIN wali: wali mengetik enam digit PIN, petugas tidak melihat angkanya, dengan tombol Wali menolak." narrow />
+</Tiles>
+
+## Kalau ada kendala
+
+| Situasi | Yang bisa dilakukan |
+| --- | --- |
+| Wali lupa PIN | Atur ulang PIN di sekolah bersama operator, dengan KTP atau KK |
+| PIN salah lima kali | PIN terkunci sampai jam yang tertulis di layar. Coba lagi setelah itu, atau atur ulang PIN di sekolah |
+| Saldo tidak cukup | Kurangi jumlahnya. Saldo yang bisa diambil tidak termasuk setoran yang belum dihitung |
+| Jumlah di atas batas sekolah | Ambil sebagian dulu. Batasnya diatur di [aturan sekolah](/administrasi/aturan-sekolah) |
+| Uang di kas teller kurang | Bendahara bisa mencatat penarikan itu, karena bendahara membayar dari brankas |
+| Wali belum sempat mengetik PIN sampai hari berganti | Permintaan berakhir. Catat ulang keesokan harinya |

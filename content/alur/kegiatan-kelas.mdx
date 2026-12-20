@@ -1,0 +1,49 @@
+---
+title: Tabungan untuk kegiatan kelas
+sidebar:
+  label: Kegiatan kelas
+description: Cara sekolah memakai tabungan murid untuk kegiatan, misalnya study tour, dengan persetujuan setiap wali.
+icon: bus
+---
+
+Kadang tabungan dipakai untuk kegiatan sekolah, misalnya study tour atau buku. Cendekia memastikan setiap rupiah yang
+dipakai punya tujuan yang disetujui kepala sekolah dan disetujui wali setiap murid.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa saja", "Operator, kepala sekolah, bendahara, dan wali murid"],
+    ["Mulai", "Saat sekolah merencanakan kegiatan yang dibayar dari tabungan"],
+    ["Selesai", "Saat uang dibayarkan ke penyedia kegiatan"],
+  ]}
+/>
+
+<Steps>
+  <Step title="Operator mengusulkan keperluan">
+    Keperluan adalah nama tujuan pemakaian tabungan, misalnya "Study tour Museum Geologi", dengan batas per murid bila
+    perlu. Lihat [keperluan](/tabungan/uang-keluar/keperluan).
+  </Step>
+  <Step title="Kepala sekolah menyetujui keperluan">
+    Setelah disetujui, keperluan itu bisa dipilih saat meminta potongan.
+  </Step>
+  <Step title="Bendahara meminta potongan">
+    Pilih keperluan, jumlah per murid, lalu satu kelas atau beberapa murid. Sebelum dikirim, layar menunjukkan berapa murid
+    yang dipotong dan siapa yang dilewati. Lihat [potongan](/tabungan/uang-keluar/potongan).
+  </Step>
+  <Step title="Setiap wali menyetujui di meja tabungan">
+    Wali melihat keperluan dan jumlahnya, lalu mengetik PIN wali untuk menyetujui atau menolak. Wali juga bisa melihat
+    potongan yang menunggu di aplikasinya. Permintaan berlaku sampai batas hari sekolah (bawaannya 14 hari).
+  </Step>
+  <Step title="Uang terkumpul di keperluan">
+    Setiap potongan yang disetujui mengurangi saldo murid dan menambah dana keperluan itu.
+  </Step>
+  <Step title="Bendahara mencatat pembayaran ke penyedia">
+    Isi jumlah, sumber uang, penerima, dan nomor bukti. Kepala sekolah menyetujuinya, baru uang tercatat keluar.
+  </Step>
+</Steps>
+
+<Shot id="deduction-request" alt="Formulir Minta potongan: pilih keperluan, kelas atau murid, dan jumlah per murid, dengan jumlah murid dan totalnya." narrow />
+
+:::note
+Tidak ada potongan otomatis. Kalau wali tidak setuju, tabungan anaknya tidak berkurang.
+:::

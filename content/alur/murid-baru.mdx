@@ -1,0 +1,51 @@
+---
+title: Murid baru mulai menabung
+sidebar:
+  label: Murid baru
+description: Langkah dari data murid baru dicatat sampai murid bisa menabung dan wali bisa menyetujui di meja.
+icon: user-plus
+---
+
+Sebelum murid bisa menabung, datanya perlu ada di Cendekia dan wali perlu punya PIN wali. Sebagian langkah berjalan
+otomatis.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa saja", "Operator, bendahara, dan wali murid"],
+    ["Mulai", "Saat murid baru diterima sekolah"],
+    ["Selesai", "Saat murid menyetor pertama kali"],
+  ]}
+/>
+
+<Steps>
+  <Step title="Operator mencatat murid dan walinya">
+    Tambahkan satu per satu, atau impor dari Excel bila muridnya banyak. Nama lengkap, jenis kelamin, dan tanggal lahir
+    wajib diisi. Lihat [murid, wali, dan pegawai](/data-induk/murid-dan-wali) atau [impor dari
+    Excel](/data-induk/impor).
+  </Step>
+  <Step title="Operator memasukkan murid ke rombel">
+    Rombel adalah kelas murid di tahun ajaran ini, misalnya Kelas 4B. Lihat [rombel](/data-induk/rombel).
+  </Step>
+  <Step title="Cendekia membuka rekening tabungan">
+    Rekening dibuka otomatis saat murid masuk rombel. Anda tidak perlu melakukan apa pun. Lihat
+    [rekening murid](/tabungan/rekening-kartu/rekening).
+  </Step>
+  <Step title="Bendahara atau operator mencetak kartu, bila sekolah memakai meja teller">
+    Kartu dicetak per rombel. Teller memindai kartu ini saat murid menabung. Lihat
+    [kartu murid](/tabungan/rekening-kartu/kartu).
+  </Step>
+  <Step title="Wali mengatur PIN wali di sekolah">
+    Wali datang ke sekolah, lalu mengetik 6 angka pilihannya dua kali di perangkat sekolah. Petugas tidak melihat
+    angkanya. PIN ini dipakai untuk menyetujui penarikan dan potongan. Lihat [PIN wali](/data-induk/murid-dan-wali#pin-wali).
+  </Step>
+  <Step title="Murid menyetor untuk pertama kali">
+    Lewat setoran kelas atau di meja teller. Setelah bendahara menghitung uangnya, saldo pertama murid tampil.
+  </Step>
+</Steps>
+
+<Shot id="students" alt="Daftar murid dengan NISN, tingkat, rombel, wali, kelengkapan data, dan status akun wali." />
+
+:::tip
+PIN wali tidak pernah diminta lewat pesan, telepon, atau formulir. Kalau ada yang memintanya, itu bukan dari sekolah.
+:::

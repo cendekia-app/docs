@@ -20,12 +20,16 @@ mixing kinds.
 | Reference | "Apa arti ...?" | `bantuan/`, tables of rules and messages | A noun: "Arti pesan di layar" |
 | Explanation | "Kenapa begini?" | `tabungan/index`, `mulai/peran` | "Cara kerja ...", or the concept |
 
+End-to-end journeys in `alur/` are tutorials that follow one piece of work across roles, from the person who starts
+it to the result (a school day, a new pupil, a withdrawal, a class activity, the year-end payout, a new staff member).
+Each step names its actor and links to the how-to page.
+
 Role guides in `peran/` are the entry for each reader: what that role does every day, sometimes, and never, each line
 linking to the how-to page. They hold no steps of their own.
 
 ## Order
 
-- The sidebar follows the reader's path: Pengantar, Mulai, Panduan per peran, Tabungan siswa, Data induk,
+- The sidebar follows the reader's path: Pengantar, Mulai, Alur lengkap, Panduan per peran, Tabungan siswa, Data induk,
   Administrasi sekolah, Bantuan dan referensi. Loose pages always list above groups, so every page but the
   Pengantar sits in a folder.
 - Inside Tabungan siswa, groups follow the money: rekening dan kartu, setoran, serah terima dan tutup kas, penarikan
@@ -58,6 +62,23 @@ One or two sentences on what the task does.
 
 "Perlu ada" lists only what must exist before the first step. Leave a row out rather than fill it with a guess.
 
+## Voice
+
+Cendekia's guide sounds like a patient colleague at the school office: clear, calm and on the reader's side. Many
+readers are not used to software, and some read on a small phone, so the words carry the help.
+
+- **Clear, not technical.** Everyday Indonesian. A term the app uses (rombel, serah terima, rekonsiliasi) is explained in
+  plain words the first time a page uses it. Internal words (akun penampung, entri pembalik, unit, persona) never appear.
+- **Helpful, not bossy.** Say what the reader can do next, especially when something goes wrong. No blame and no
+  "oops": "Hari ini sudah dikunci. Transaksi baru masuk ke hari sekolah berikutnya", not "Transaksi gagal".
+- **Calm about money.** Money pages are serious and plain. Say what happens to the money and who can see it.
+- **Reassuring where it matters.** When a page could worry the reader (a difference in the count, a locked PIN), say
+  what is safe: "tidak ada yang hilang dari catatan".
+
+These follow Apple's Human Interface Guidelines on writing (be clear, write for everyone, be action oriented, give
+clear next steps, write error messages that help) and the writing-for-users rules (lead with the reader's goal, fewest
+words, active voice, one term per concept, no directional words).
+
 ## Words
 
 - Address the reader as "Anda". Name the actor in every step: "Bendahara menghitung", not "dihitung".
@@ -65,6 +86,10 @@ One or two sentences on what the task does.
 - One term per idea, as the [glosarium](content/bantuan/glosarium.mdx) defines it. Explain a term the first time a page
   uses it, or link to the glosarium.
 - Put the answer first. A sentence that does not change what the reader does next goes.
+- The description says what the reader gets from the page ("Cara ..."); the first paragraph adds why it matters. They
+  never repeat each other.
+- Tables of special situations are headed "Situasi khusus" and say what happens, and what to do when it is not
+  obvious.
 - Lists and tables only when the reader scans or compares. Steps are numbered by `<Steps>`.
 - No "di atas" or "di bawah": link or name the section.
 - Messages are quoted with their wording, and every message on [Arti pesan di layar](content/bantuan/pesan.mdx) says

@@ -1,0 +1,45 @@
+---
+title: Tabungan dibagikan di akhir tahun
+sidebar:
+  label: Akhir tahun
+description: Cara sekolah membagikan seluruh tabungan murid kepada wali, per kelas, pada tanggal yang ditentukan.
+icon: calendar-check
+---
+
+Banyak sekolah membagikan tabungan di akhir tahun ajaran. Di Cendekia ini disebut pencairan: seluruh saldo murid
+dibayarkan kepada walinya, satu kelas dalam satu daftar.
+
+<Spec
+  brief
+  rows={[
+    ["Siapa saja", "Operator, bendahara, kepala sekolah, petugas meja, dan wali murid"],
+    ["Perlu ada", "Tanggal pencairan diatur di aturan sekolah"],
+    ["Selesai", "Saat daftar pencairan ditutup"],
+  ]}
+/>
+
+<Steps>
+  <Step title="Operator mengatur tanggal pencairan">
+    Tanggal pencairan diusulkan di [aturan sekolah](/administrasi/aturan-sekolah) dan disetujui kepala sekolah.
+  </Step>
+  <Step title="Bendahara membuat daftar pencairan per kelas">
+    Pilih rombel dan tanggalnya. Setiap murid yang punya saldo mendapat satu baris. Lihat
+    [pencairan](/tabungan/uang-keluar/pencairan).
+  </Step>
+  <Step title="Kepala sekolah menyetujui daftar">
+    Yang menyetujui harus orang lain, bukan pembuat daftar.
+  </Step>
+  <Step title="Wali mengambil tabungan di meja">
+    Mulai tanggal itu, petugas membayar setiap baris setelah wali mengetik PIN wali. **Cetak daftar** mencetak daftar
+    untuk ditandatangani.
+  </Step>
+  <Step title="Bendahara menutup daftar">
+    Setelah tanggalnya lewat, bendahara menutup daftar. Wali yang belum datang tetap bisa mengambil nanti, barisnya
+    ditandai "Belum diambil".
+  </Step>
+</Steps>
+
+## Murid yang lulus, pindah, atau keluar
+
+Saat operator mencatat murid lulus, pindah, atau keluar, Cendekia otomatis menyiapkan pencairan untuk sisa saldonya.
+Wali mengambilnya di meja dengan PIN wali, lalu rekening ditutup dan kartunya diblokir.
