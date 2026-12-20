@@ -1,0 +1,34 @@
+---
+title: Tabungan siswa
+description: Cara Cendekia mencatat tabungan murid, dari setoran kelas sampai tutup kas dan laporan.
+icon: wallet
+---
+
+Modul Tabungan Siswa mencatat setiap rupiah tabungan murid sampai kas ditutup. Uangnya tetap dipegang sekolah, dan
+Cendekia mencatat siapa memegang berapa di setiap langkah.
+
+## Empat alur
+
+| Alur | Langkah | Panduan |
+| --- | --- | --- |
+| Harian (bendahara) | Setoran kelas, serah terima, tutup kas, laporan | [Serah terima](/tabungan/serah-terima), [Tutup kas](/tabungan/tutup-kas) |
+| Meja tabungan (teller) | Setoran, transaksi saya, serahkan kas | [Setoran](/tabungan/setoran) |
+| Penarikan | Dicatat, PIN wali, dibayar | [Penarikan](/tabungan/penarikan) |
+| Potongan | Diminta, PIN wali, terkumpul, dibayar ke penerima | [Potongan](/tabungan/potongan) |
+
+Halaman yang menjadi bagian alur menampilkan jejak langkah di bawah judulnya. Langkah milik peran lain tetap terlihat,
+tetapi tidak bisa diklik.
+
+## Aturan dasar
+
+- Saldo murid baru bertambah setelah bendahara menghitung dan mengonfirmasi setoran. Sebelum itu, murid dan wali
+  melihat setorannya sebagai menunggu.
+- Penarikan dan potongan baru mengubah saldo setelah wali mengetik PIN wali 6 digit di meja.
+- Tidak ada potongan otomatis, dan tidak ada persetujuan wali lewat aplikasi.
+- Hari yang sudah ditutup terkunci. Koreksi dicatat sebagai entri pembalik.
+
+<Tiles cols={3}>
+  <Tile title="Setoran" href="/tabungan/setoran" icon="plus">Dari kelas dan dari meja tabungan.</Tile>
+  <Tile title="Penarikan" href="/tabungan/penarikan" icon="key">Dicatat, lalu PIN wali.</Tile>
+  <Tile title="Tutup kas" href="/tabungan/tutup-kas" icon="shield">Cocokkan uang, kunci hari.</Tile>
+</Tiles>
