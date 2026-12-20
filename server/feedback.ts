@@ -8,7 +8,26 @@ import { env } from "cloudflare:workers";
 export const prerender = false;
 
 // The part of the D1 binding this endpoint uses.
-type Database = { prepare: (sql: string) => { bind: (...values: unknown[]) => { run: () => Promise<unknown> } } };
+type Statement = { bind: (...values: unknown[]) => Statement; run: () => Promise<unknown> };
+type Database = { prepare: (sql: string) => Statement; batch: (statements: Statement[]) => Promise<unknown> };
+
+// Cloudflare Workers Builds deploys without running migrations, so the table is made on the first write after each
+// start. The statements match migrations/0001_feedback.sql and are safe to repeat.
+let ready: Promise<unknown> | null = null;
+function ensureTable(db: Database) {
+  ready ??= db
+    .batch([
+      db.prepare(
+        "CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL, event TEXT NOT NULL CHECK (event IN ('feedback', 'feedback_comment')), helpful TEXT NOT NULL CHECK (helpful IN ('yes', 'no')), path TEXT NOT NULL, comment TEXT, country TEXT)",
+      ),
+      db.prepare("CREATE INDEX IF NOT EXISTS feedback_path_created ON feedback (path, created_at)"),
+    ])
+    .catch((error) => {
+      ready = null;
+      throw error;
+    });
+  return ready;
+}
 
 const MAX_BODY = 4096;
 const MAX_COMMENT = 1000;
@@ -44,6 +63,7 @@ export const POST: APIRoute = async ({ request }) => {
   const db = (env as { FEEDBACK?: Database }).FEEDBACK;
   if (!db) return new Response(null, { status: 503 });
   const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? null;
+  await ensureTable(db);
   await db
     .prepare("INSERT INTO feedback (created_at, event, helpful, path, comment, country) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(new Date().toISOString(), row.event, row.helpful, row.path, row.comment, country)

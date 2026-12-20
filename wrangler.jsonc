@@ -13,8 +13,7 @@
     {
       "binding": "FEEDBACK",
       "database_name": "cendekia-docs-feedback",
-      // Placeholder: the deploy workflow finds (or creates) the database by name and writes its id here before the build.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // No id on purpose: `wrangler deploy` finds the database by this name, or creates it on the first deploy.
       "migrations_dir": "migrations"
     }
   ]

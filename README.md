@@ -74,13 +74,10 @@ The site publishes `llms.txt`, `llms-full.txt`, a Markdown copy of every page an
 
 ## Deploy
 
-A Cloudflare Worker serves the site at <https://docs.cendekia.app>, a Custom Domain on the `cendekia.app` zone. The
-**deploy** workflow deploys `main` with `wrangler deploy` and uploads each pull request as a preview version with its
-own URL. Before the build it finds the `cendekia-docs-feedback` D1 database, creates it on the first deploy, and writes
-its id into `wrangler.jsonc` (the committed id is a placeholder); then it applies the D1 migrations.
+A Cloudflare Worker serves the site at <https://docs.cendekia.app>, a Custom Domain on the `cendekia.app` zone.
+Cloudflare Workers Builds is linked to this repository: every push to `main` builds the site and runs `wrangler deploy`
+in Cloudflare. GitHub Actions only checks and builds (the **ci** workflow).
 
-It needs, in the repository settings:
-
-- `CLOUDFLARE_API_TOKEN` secret: an account API token with Workers Scripts Edit, D1 Edit and Account Settings Read on
-  the account, and Workers Routes Edit on the `cendekia.app` zone.
-- `CLOUDFLARE_ACCOUNT_ID` variable: the account that holds the `cendekia.app` zone.
+Page feedback goes to the `cendekia-docs-feedback` D1 database. `wrangler.jsonc` names it without an id, so the first
+deploy finds it by name or creates it, and the Worker makes its table on the first rating. `migrations/` holds the
+same table for running `wrangler d1 migrations apply` by hand.

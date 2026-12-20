@@ -3,7 +3,7 @@ import { defineConfig } from "blume";
 import { cloudflare } from "blume/deploy";
 import { docsRoutes } from "./server/integration.ts";
 
-// The docs host is not decided yet; this value is a placeholder until it is.
+// The docs live at docs.cendekia.app, a Custom Domain on the cendekia.app zone (see wrangler.jsonc).
 const site = "https://docs.cendekia.app";
 const website = "https://cendekia.app";
 const app = "https://login.cendekia.app/";
